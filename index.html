@@ -268,3 +268,335 @@
             <p class="font-semibold text-slate-700">Soalan Bulanan</p>
             <p class="mt-2">Berapakah merit yang diberikan bagi penyertaan kuiz bulanan yang menjawab betul semua soalan?</p>
             <div class="flex flex-wrap gap-2 mt-3">
+              <button type="button" onclick="alert('Jawapan kurang tepat, cuba lagi!')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100">5 Merit</button>
+              <button type="button" onclick="alert('Tahniah! Jawapan betul (+10 Merit).')" class="px-4 py-2 rounded-lg border border-emerald-600 bg-emerald-50 text-emerald-800 font-semibold">10 Merit</button>
+              <button type="button" onclick="alert('Jawapan kurang tepat, cuba lagi!')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100">15 Merit</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: LENCANA QUDWAH -->
+      <section id="tab-lencana" class="tab-content hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm">
+            <p class="font-arabic text-2xl text-emerald-800">الْمُبْتَدِئ</p>
+            <h4 class="font-bold text-slate-800">Al-Mubtadi' (20–49 Merit)</h4>
+            <p class="text-xs text-slate-500 mt-1">Pengiktirafan Permulaan · Lencana & Sijil digital.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-teal-200 shadow-sm">
+            <p class="font-arabic text-2xl text-teal-800">الْمُجْتَهِد</p>
+            <h4 class="font-bold text-slate-800">Al-Mujtahid (50–79 Merit)</h4>
+            <p class="text-xs text-slate-500 mt-1">Pengiktirafan Kesungguhan · Penghargaan perhimpunan bulanan.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-amber-200 shadow-sm">
+            <p class="font-arabic text-2xl text-amber-700">الْمُتَفَوِّق</p>
+            <h4 class="font-bold text-slate-800">Al-Mutafawwiq (80–99 Merit)</h4>
+            <p class="text-xs text-slate-500 mt-1">Pengiktirafan Kecemerlangan · Anugerah Karamah Insaniah.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-amber-400 shadow-sm">
+            <p class="font-arabic text-2xl text-amber-600">الْقُدْوَة</p>
+            <h4 class="font-bold text-slate-800">Al-Qudwah (100+ Merit)</h4>
+            <p class="text-xs text-slate-500 mt-1">Kecemerlangan Tertinggi · Anugerah Jauhar Rabbani.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: MUAT TURUN SIJIL LENCANA -->
+      <section id="tab-muat-turun-sijil" class="tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-emerald-900 text-lg">Muat Turun Sijil Lencana Qudwah</h3>
+              <p class="text-xs text-slate-500">Pilih sijil lencana di bawah untuk pratonton & simpan sebagai PDF.</p>
+            </div>
+            <i class="fa-solid fa-award text-3xl text-amber-500"></i>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-emerald-900">Sijil Al-Mubtadi'</p>
+                <p class="text-xs text-slate-500">20 – 49 Merit · Permulaan</p>
+              </div>
+              <button type="button" onclick="openCertificateModal('Al-Mubtadi\'', 'الْمُبْتَدِئ', 'Pengiktirafan Permulaan (20–49 Merit)')" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg transition">
+                <i class="fa-solid fa-download mr-1"></i> Muat Turun
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/40 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-teal-900">Sijil Al-Mujtahid</p>
+                <p class="text-xs text-slate-500">50 – 79 Merit · Kesungguhan</p>
+              </div>
+              <button type="button" onclick="openCertificateModal('Al-Mujtahid', 'الْمُجْتَهِد', 'Pengiktirafan Kesungguhan (50–79 Merit)')" class="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold rounded-lg transition">
+                <i class="fa-solid fa-download mr-1"></i> Muat Turun
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/40 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-amber-900">Sijil Al-Mutafawwiq</p>
+                <p class="text-xs text-slate-500">80 – 99 Merit · Kecemerlangan</p>
+              </div>
+              <button type="button" onclick="openCertificateModal('Al-Mutafawwiq', 'الْمُتَفَوِّق', 'Pengiktirafan Kecemerlangan (80–99 Merit)')" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg transition">
+                <i class="fa-solid fa-download mr-1"></i> Muat Turun
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl border border-amber-400 bg-amber-50 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-amber-900">Sijil Al-Qudwah</p>
+                <p class="text-xs text-slate-500">100+ Merit · Kecemerlangan Tertinggi</p>
+              </div>
+              <button type="button" onclick="openCertificateModal('Al-Qudwah', 'الْقُدْوَة', 'Pengiktirafan Kecemerlangan Tertinggi (100+ Merit)')" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xs font-bold rounded-lg transition">
+                <i class="fa-solid fa-download mr-1"></i> Muat Turun
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB GURU: REKOD MERIT -->
+      <section id="tab-merit" class="tab-content hidden">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-emerald-900 mb-4">Tambah Rekod Merit (Guru)</h3>
+          <form id="merit-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Murid</label>
+              <select id="merit-student" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+                <option value="Ahmad Danial bin Hakim">Ahmad Danial bin Hakim (2 KAA)</option>
+                <option value="Nurul Izzah">Nurul Izzah (3 KAA)</option>
+                <option value="Ahmad Luqman">Ahmad Luqman (4 KAA)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori Merit</label>
+              <select id="merit-category" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+                <option value="5|Sahsiah Terpuji">Sahsiah Terpuji (+5 Merit)</option>
+                <option value="15|Aktiviti KAA">Penglibatan Aktiviti KAA (+15 Merit)</option>
+                <option value="20|Pencapaian Johan / BA A">Pencapaian: Johan / BA A (+20 Merit)</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Catatan</label>
+              <input id="merit-note" type="text" required placeholder="Contoh: Membantu guru & memberi salam" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+            </div>
+            <div class="md:col-span-2">
+              <button type="submit" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl text-sm">Hantar Rekod</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB GURU: SENARAI MURID -->
+      <section id="tab-murid" class="tab-content hidden">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <h3 class="font-bold text-emerald-900 mb-4">Senarai Murid KAA</h3>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs uppercase bg-slate-50 text-slate-500">
+              <tr>
+                <th class="px-4 py-3">Nama Murid</th>
+                <th class="px-4 py-3">Kelas</th>
+                <th class="px-4 py-3">Merit</th>
+                <th class="px-4 py-3">Lencana</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="px-4 py-3 font-medium">Ahmad Luqman</td><td class="px-4 py-3">4 KAA</td><td class="px-4 py-3 font-bold text-emerald-800">105</td><td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">Al-Qudwah</span></td></tr>
+              <tr><td class="px-4 py-3 font-medium">Nurul Izzah</td><td class="px-4 py-3">3 KAA</td><td class="px-4 py-3 font-bold text-emerald-800">85</td><td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold">Al-Mutafawwiq</span></td></tr>
+              <tr><td class="px-4 py-3 font-medium">Ahmad Danial bin Hakim</td><td class="px-4 py-3">2 KAA</td><td class="px-4 py-3 font-bold text-emerald-800">55</td><td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold">Al-Mujtahid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB GURU: PENGESAHAN -->
+      <section id="tab-pengesahan" class="tab-content hidden">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-emerald-900">Senarai Rekod & Pencalonan Menunggu Pengesahan</h3>
+          <div id="approval-list" class="space-y-3 text-sm">
+            <p class="text-xs text-slate-400">Tiada rekod baharu buat masa ini.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL PRATONTON & CETAK SIJIL -->
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h4 class="font-bold text-emerald-900">Pratonton Sijil Digital</h4>
+        <button type="button" onclick="closeCertificateModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </div>
+
+      <div id="print-certificate-area" class="border-8 border-double border-emerald-800 rounded-xl p-8 text-center bg-gradient-to-b from-amber-50/40 to-white space-y-3">
+        <p class="text-xs tracking-widest uppercase font-bold text-emerald-800">SMK Desa Cempaka · Kelas Aliran Agama (KAA)</p>
+        <h2 class="text-3xl font-extrabold text-emerald-900">SIJIL PENGIKTIRAFAN</h2>
+        <p class="text-sm text-slate-500">Dengan ini diperakui bahawa</p>
+        <p id="cert-student-name" class="text-2xl font-extrabold text-amber-700 underline decoration-amber-400 underline-offset-4">Ahmad Danial bin Hakim</p>
+        <p class="text-sm text-slate-600">telah dianugerahkan Lencana Digital</p>
+        <p id="cert-badge-ar" class="font-arabic text-4xl text-emerald-800 pt-1">الْقُدْوَة</p>
+        <p id="cert-badge-name" class="text-xl font-bold text-emerald-900">Al-Qudwah</p>
+        <p id="cert-badge-desc" class="text-xs text-slate-500">Pengiktirafan Kecemerlangan Tertinggi (100+ Merit)</p>
+        <div class="pt-6 flex justify-between text-xs text-slate-500 border-t border-slate-200 mt-6 w-full">
+          <span>Penyelaras KAA</span>
+          <span>Tarikh: <span id="cert-date">2026</span></span>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeCertificateModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Tutup</button>
+        <button type="button" onclick="window.print()" class="px-5 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold">
+          <i class="fa-solid fa-print mr-1"></i> Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentUser = { name: 'Pengguna', role: 'Murid', isStaff: false };
+    let records = JSON.parse(localStorage.getItem('equdwah_records_v2') || '[]');
+
+    const roleProfiles = {
+      admin: { name: 'Ustazah Aminah', role: 'Penyelaras KAA', isStaff: true },
+      guru: { name: 'Ustaz Hakim', role: 'Guru KAA', isStaff: true },
+      murid: { name: 'Ahmad Danial bin Hakim', role: 'Murid (2 KAA)', isStaff: false },
+      ibubapa: { name: 'En. Hakim (Bapa)', role: 'Ibu Bapa', isStaff: false }
+    };
+
+    function quickLogin(roleKey) {
+      currentUser = roleProfiles[roleKey] || roleProfiles.murid;
+      enterApp();
+    }
+
+    function enterApp() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('user-name').textContent = currentUser.name;
+      document.getElementById('user-role').textContent = currentUser.role;
+      document.getElementById('user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+
+      document.querySelectorAll('.staff-only').forEach(el => {
+        if (currentUser.isStaff) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      switchTab('dashboard');
+      renderRecords();
+    }
+
+    function logout() {
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-800', 'text-white');
+        btn.classList.add('text-emerald-100');
+      });
+
+      const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-emerald-800', 'text-white');
+        activeBtn.classList.remove('text-emerald-100');
+        document.getElementById('page-title').textContent = activeBtn.textContent.trim();
+      }
+    }
+
+    function addRecord(student, points, category, note) {
+      records.unshift({
+        id: Date.now(),
+        student: student,
+        points: Number(points),
+        category: category,
+        note: note,
+        status: 'Menunggu Pengesahan'
+      });
+      localStorage.setItem('equdwah_records_v2', JSON.stringify(records));
+      renderRecords();
+    }
+
+    function approveRecord(id) {
+      records = records.map(r => r.id === id ? { ...r, status: 'Disahkan' } : r);
+      localStorage.setItem('equdwah_records_v2', JSON.stringify(records));
+      renderRecords();
+    }
+
+    function renderRecords() {
+      const list = document.getElementById('approval-list');
+      if (!list) return;
+      if (records.length === 0) {
+        list.innerHTML = '<p class="text-xs text-slate-400">Tiada rekod baharu buat masa ini.</p>';
+        return;
+      }
+      list.innerHTML = records.map(r => `
+        <div class="p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-4">
+          <div>
+            <p class="font-bold text-slate-800">${r.student} · <span class="text-emerald-700">+${r.points} Merit</span></p>
+            <p class="text-xs text-slate-500">${r.category} — ${r.note}</p>
+          </div>
+          ${r.status === 'Disahkan'
+            ? '<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">Disahkan</span>'
+            : `<button type="button" onclick="approveRecord(${r.id})" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold">Sahkan</button>`}
+        </div>
+      `).join('');
+    }
+
+    function openCertificateModal(badgeName, badgeArabic, badgeDesc) {
+      document.getElementById('cert-student-name').textContent = currentUser.isStaff ? 'Ahmad Danial bin Hakim' : currentUser.name;
+      document.getElementById('cert-badge-name').textContent = badgeName;
+      document.getElementById('cert-badge-ar').textContent = badgeArabic;
+      document.getElementById('cert-badge-desc').textContent = badgeDesc;
+      document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ms-MY');
+      document.getElementById('cert-modal').classList.remove('hidden');
+    }
+
+    function closeCertificateModal() {
+      document.getElementById('cert-modal').classList.add('hidden');
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const ic = document.getElementById('login-ic').value.trim();
+      currentUser = { name: 'Murid (' + ic.slice(-4) + ')', role: 'Murid', isStaff: false };
+      enterApp();
+    });
+
+    document.getElementById('evidens-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const [points, category] = document.getElementById('evidens-category').value.split('|');
+      const title = document.getElementById('evidens-title').value;
+      addRecord(currentUser.name, points, category, title);
+      this.reset();
+      alert('Rekod aktiviti & evidens berjaya dihantar untuk pengesahan guru!');
+    });
+
+    document.getElementById('sahabat-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('sahabat-name').value;
+      const kelas = document.getElementById('sahabat-class').value;
+      const note = document.getElementById('sahabat-note').value;
+      addRecord(`${name} (${kelas})`, 5, 'Sahabat Qudwah (Rahsia)', note);
+      this.reset();
+      alert('Pencalonan rahsia Sahabat Qudwah berjaya dihantar untuk semakan guru!');
+    });
+
+    document.getElementById('merit-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const student = document.getElementById('merit-student').value;
+      const [points, category] = document.getElementById('merit-category').value.split('|');
+      const note = document.getElementById('merit-note').value;
+      addRecord(student, points, category, note);
+      this.reset();
+      alert('Rekod merit berjaya dihantar!');
+    });
+  </script>
+</body>
+</html>
