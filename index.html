@@ -1,5 +1,4 @@
-
-               <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
@@ -18,7 +17,7 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
     @media print {
@@ -26,14 +25,14 @@
       #print-certificate-area, #print-certificate-area * { visibility: visible; }
       #print-certificate-area {
         position: fixed;
-        left: 0; top: 0;
-        width: 100%; height: 100%;
+        inset: 0;
         background: white;
         display: flex !important;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         padding: 2rem;
+        border: 12px double #065f46;
       }
       .no-print { display: none !important; }
     }
@@ -53,7 +52,7 @@
         <p class="text-xs text-slate-500">#QudwahHasanah #SahsiahTerbilang</p>
       </div>
 
-      <form onsubmit="handleLogin(event)" class="space-y-4">
+      <form id="login-form" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">No. Kad Pengenalan (IC)</label>
           <input id="login-ic" type="text" placeholder="Contoh: 090512051234" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-600 outline-none text-sm" required />
@@ -70,10 +69,10 @@
       <div class="pt-4 border-t border-slate-100 space-y-2">
         <p class="text-xs text-center text-slate-500 font-medium">Akses Demo Pantas:</p>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="quickLogin('admin')" class="py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200 transition">Penyelaras KAA</button>
-          <button onclick="quickLogin('guru')" class="py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition">Guru</button>
-          <button onclick="quickLogin('murid')" class="py-2 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-semibold border border-sky-200 transition">Murid</button>
-          <button onclick="quickLogin('ibubapa')" class="py-2 px-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-semibold border border-purple-200 transition">Ibu Bapa</button>
+          <button type="button" onclick="quickLogin('admin')" class="py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200 transition">Penyelaras KAA</button>
+          <button type="button" onclick="quickLogin('guru')" class="py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition">Guru</button>
+          <button type="button" onclick="quickLogin('murid')" class="py-2 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-semibold border border-sky-200 transition">Murid</button>
+          <button type="button" onclick="quickLogin('ibubapa')" class="py-2 px-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-semibold border border-purple-200 transition">Ibu Bapa</button>
         </div>
       </div>
     </div>
@@ -83,15 +82,52 @@
   <div id="app-shell" class="hidden min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR -->
     <aside class="w-full md:w-64 bg-emerald-900 text-white flex flex-col shrink-0">
-      <div class="p-6 border-b border-emerald-800">
+      <div class="p-5 border-b border-emerald-800">
         <h2 class="text-xl font-extrabold tracking-tight flex items-center gap-2">
           <i class="fa-solid fa-star-and-crescent text-amber-400"></i> e-QUDWAH
         </h2>
         <p class="text-xs text-emerald-200 mt-1">KAA SMK Desa Cempaka</p>
       </div>
 
-      <!-- MENU DINAMIK MENGIKUT PERANAN -->
-      <nav id="sidebar-nav" class="flex-1 p-4 space-y-1.5 text-sm font-medium overflow-y-auto"></nav>
+      <nav class="flex-1 p-3 space-y-1 text-sm font-medium overflow-y-auto">
+        <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl bg-emerald-800 text-white text-left transition">
+          <i class="fa-solid fa-house w-5"></i> Dashboard
+        </button>
+
+        <button type="button" onclick="switchTab('aktiviti-evidens')" data-tab="aktiviti-evidens" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-emerald-800/60 text-emerald-100 text-left transition">
+          <i class="fa-solid fa-cloud-arrow-up w-5"></i> Rekod Aktiviti & Evidens
+        </button>
+
+        <button type="button" onclick="switchTab('sahabat-qudwah')" data-tab="sahabat-qudwah" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-emerald-800/60 text-emerald-100 text-left transition">
+          <i class="fa-solid fa-user-secret w-5"></i> Sahabat Qudwah
+        </button>
+
+        <button type="button" onclick="switchTab('kuiz')" data-tab="kuiz" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-emerald-800/60 text-emerald-100 text-left transition">
+          <i class="fa-solid fa-gamepad w-5"></i> Kuiz Interaktif
+        </button>
+
+        <button type="button" onclick="switchTab('lencana')" data-tab="lencana" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-emerald-800/60 text-emerald-100 text-left transition">
+          <i class="fa-solid fa-medal w-5"></i> Lencana Qudwah
+        </button>
+
+        <button type="button" onclick="switchTab('muat-turun-sijil')" data-tab="muat-turun-sijil" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-emerald-800/60 text-emerald-100 text-left transition">
+          <i class="fa-solid fa-file-arrow-down w-5"></i> Muat Turun Sijil
+        </button>
+
+        <!-- MENU GURU / PENYELARAS -->
+        <div class="pt-2 mt-2 border-t border-emerald-800/80 staff-only hidden space-y-1">
+          <p class="px-4 text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Pengurusan Guru</p>
+          <button type="button" onclick="switchTab('merit')" data-tab="merit" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-emerald-800/60 text-emerald-100 text-left transition">
+            <i class="fa-solid fa-clipboard-check w-5"></i> Rekod Merit
+          </button>
+          <button type="button" onclick="switchTab('murid')" data-tab="murid" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-emerald-800/60 text-emerald-100 text-left transition">
+            <i class="fa-solid fa-users w-5"></i> Senarai Murid
+          </button>
+          <button type="button" onclick="switchTab('pengesahan')" data-tab="pengesahan" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-emerald-800/60 text-emerald-100 text-left transition">
+            <i class="fa-solid fa-shield-halved w-5"></i> Pengesahan
+          </button>
+        </div>
+      </nav>
 
       <div class="p-4 border-t border-emerald-800">
         <div class="flex items-center gap-3 mb-3">
@@ -101,25 +137,25 @@
             <p id="user-role" class="text-xs text-emerald-300 truncate">Peranan</p>
           </div>
         </div>
-        <button onclick="logout()" class="w-full py-2 rounded-xl bg-emerald-800/80 hover:bg-red-600 text-xs font-semibold transition flex items-center justify-center gap-2">
+        <button type="button" onclick="logout()" class="w-full py-2 rounded-xl bg-emerald-800/80 hover:bg-red-600 text-xs font-semibold transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-right-from-bracket"></i> Log Keluar
         </button>
       </div>
     </aside>
 
     <!-- KANDUNGAN UTAMA -->
-    <main class="flex-1 p-6 md:p-8 overflow-y-auto space-y-6">
-      <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pb-4 border-b border-slate-200">
+    <main class="flex-1 p-5 md:p-8 overflow-y-auto space-y-6">
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-200">
         <div>
           <h1 id="page-title" class="text-2xl font-extrabold text-emerald-900">Dashboard</h1>
-          <p class="text-xs text-slate-500">#QudwahHasanah, Sahsiah Terbilang · #DesaCempakaDinamikCemerlang</p>
+          <p class="text-xs text-slate-500">#QudwahHasanah #SahsiahTerbilang</p>
         </div>
-        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">
-          <i class="fa-solid fa-calendar"></i> Disember 2026
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold w-fit">
+          <i class="fa-solid fa-calendar"></i> Sesi 2026
         </span>
       </header>
 
-      <!-- TAB: DASHBOARD / KAD DIGITAL -->
+      <!-- TAB: DASHBOARD -->
       <section id="tab-dashboard" class="tab-content space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
@@ -149,7 +185,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
               <p class="font-bold text-emerald-800">+5 Merit · Sahsiah Terpuji</p>
-              <p class="text-xs text-slate-600 mt-1">Maksimum 2 kali sebulan / 1 kali sehari bagi setiap murid.</p>
+              <p class="text-xs text-slate-600 mt-1">Termasuk pencalonan rahsia Sahabat Qudwah (maks. 2 kali sebulan).</p>
             </div>
             <div class="p-4 rounded-xl bg-teal-50 border border-teal-100">
               <p class="font-bold text-teal-800">+15 Merit · Aktiviti KAA</p>
@@ -163,31 +199,31 @@
         </div>
       </section>
 
-      <!-- TAB: REKOD AKTIVITI & MUAT NAIK EVIDENS (BERASINGAN) -->
+      <!-- TAB: REKOD AKTIVITI & EVIDENS -->
       <section id="tab-aktiviti-evidens" class="tab-content hidden space-y-6">
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div>
             <h3 class="font-bold text-emerald-900 text-lg">Rekod Aktiviti KAA & Muat Naik Evidens</h3>
-            <p class="text-xs text-slate-500">Rekod penglibatan program sekolah, aktiviti kerohanian, Minggu Bahasa Arab atau pencapaian beserta gambar atau sijil.</p>
+            <p class="text-xs text-slate-500">Rekod penglibatan aktiviti sekolah/KAA atau pencapaian berserta gambar atau sijil sebagai bukti.</p>
           </div>
-          <form onsubmit="submitActivity(event)" class="space-y-4 text-sm">
+          <form id="evidens-form" class="space-y-4 text-sm">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori Merit</label>
-              <select id="act-category" class="w-full px-3 py-2 rounded-xl border border-slate-200">
-                <option value="15|Penglibatan Aktiviti KAA">Penglibatan Aktiviti KAA (+15 Merit)</option>
-                <option value="20|Pencapaian: Johan / BA A">Pencapaian: Johan / Bahasa Arab A (+20 Merit)</option>
-                <option value="15|Pencapaian: Naib Johan">Pencapaian: Naib Johan (+15 Merit)</option>
-                <option value="10|Pencapaian: Ketiga">Pencapaian: Ketiga (+10 Merit)</option>
-                <option value="5|Pencapaian: Keempat / Kelima">Pencapaian: Keempat / Kelima (+5 Merit)</option>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
+              <select id="evidens-category" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+                <option value="15|Aktiviti KAA">Penglibatan Aktiviti KAA (+15 Merit)</option>
+                <option value="20|Pencapaian Johan / BA A">Pencapaian: Johan / Bahasa Arab A (+20 Merit)</option>
+                <option value="15|Pencapaian Naib Johan">Pencapaian: Naib Johan (+15 Merit)</option>
+                <option value="10|Pencapaian Ketiga">Pencapaian: Ketiga (+10 Merit)</option>
+                <option value="5|Pencapaian Keempat/Kelima">Pencapaian: Keempat / Kelima (+5 Merit)</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Program / Aktiviti / Pencapaian</label>
-              <input id="act-note" type="text" required placeholder="Contoh: Pertandingan Kalam Jamaie Minggu Bahasa Arab" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Aktiviti / Pencapaian</label>
+              <input id="evidens-title" type="text" required placeholder="Contoh: Pertandingan Kalam Jamaie Minggu Bahasa Arab" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Muat Naik Evidens (Gambar atau Sijil PDF)</label>
-              <input id="act-file" type="file" accept="image/*,.pdf" required class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-800 file:font-semibold hover:file:bg-emerald-100" />
+              <input id="evidens-file" type="file" accept="image/*,.pdf" required class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-800 file:font-semibold" />
             </div>
             <button type="submit" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl text-sm">
               <i class="fa-solid fa-paper-plane mr-1"></i> Hantar Rekod & Evidens
@@ -196,27 +232,25 @@
         </div>
       </section>
 
-      <!-- TAB: PENCALONAN SAHABAT QUDWAH (BERASINGAN) -->
+      <!-- TAB: PENCALONAN SAHABAT QUDWAH -->
       <section id="tab-sahabat-qudwah" class="tab-content hidden space-y-6">
         <div class="bg-white p-6 rounded-2xl border border-amber-200 shadow-sm space-y-4">
           <div>
             <h3 class="font-bold text-amber-900 text-lg">Pencalonan Sahabat Qudwah (Rahsia)</h3>
-            <p class="text-xs text-slate-500">Maksimum 2 pencalonan sebulan bagi setiap murid. Identiti pencalon dirahsiakan & tidak dipaparkan kepada ibu bapa.</p>
+            <p class="text-xs text-slate-500">Maksimum 2 pencalonan sebulan bagi setiap murid. Identiti pencalon dirahsiakan.</p>
           </div>
-          <form onsubmit="submitNomination(event)" class="space-y-4 text-sm">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Rakan Yang Dicalonkan</label>
-                <input id="nom-friend" type="text" required placeholder="Taip nama penuh rakan..." class="w-full px-3 py-2 rounded-xl border border-slate-200" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas Rakan</label>
-                <input id="nom-class" type="text" required placeholder="Contoh: 2 KAA" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
-              </div>
+          <form id="sahabat-form" class="space-y-4 text-sm">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Rakan Yang Dicalonkan</label>
+              <input id="sahabat-name" type="text" required placeholder="Taip nama penuh rakan..." class="w-full px-3 py-2 rounded-xl border border-slate-200" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Amalan Sahsiah Terpuji Yang Dilihat</label>
-              <textarea id="nom-reason" required rows="3" placeholder="Ceritakan secara ringkas kebaikan / akhlak mulia rakan tersebut..." class="w-full px-3 py-2 rounded-xl border border-slate-200"></textarea>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas Rakan</label>
+              <input id="sahabat-class" type="text" required placeholder="Contoh: 2 KAA" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Amalan Sahsiah Terpuji</label>
+              <textarea id="sahabat-note" required rows="3" placeholder="Ceritakan secara ringkas kebaikan / akhlak mulia rakan tersebut..." class="w-full px-3 py-2 rounded-xl border border-slate-200"></textarea>
             </div>
             <button type="submit" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl text-sm">
               <i class="fa-solid fa-user-secret mr-1"></i> Hantar Pencalonan Rahsia
@@ -225,105 +259,12 @@
         </div>
       </section>
 
-      <!-- TAB: MUAT TURUN SIJIL LENCANA (BERASINGAN) -->
-      <section id="tab-muat-turun-sijil" class="tab-content hidden space-y-6">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="font-bold text-emerald-900 text-lg">Muat Turun Sijil Lencana Qudwah</h3>
-              <p class="text-xs text-slate-500">Pilih sijil di bawah untuk paparan penuh & cetak / simpan sebagai PDF.</p>
-            </div>
-            <i class="fa-solid fa-award text-3xl text-amber-500"></i>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex items-center justify-between">
-              <div>
-                <p class="font-bold text-emerald-900">Sijil Al-Mubtadi'</p>
-                <p class="text-xs text-slate-500">20 – 49 Merit · Permulaan</p>
-              </div>
-              <button onclick="openCertificateModal('Al-Mubtadi\'', 'الْمُبْتَدِئ', 'Pengiktirafan Permulaan (20–49 Merit)')" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg">
-                <i class="fa-solid fa-download mr-1"></i> Muat Turun
-              </button>
-            </div>
-
-            <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/40 flex items-center justify-between">
-              <div>
-                <p class="font-bold text-teal-900">Sijil Al-Mujtahid</p>
-                <p class="text-xs text-slate-500">50 – 79 Merit · Kesungguhan</p>
-              </div>
-              <button onclick="openCertificateModal('Al-Mujtahid', 'الْمُجْتَهِد', 'Pengiktirafan Kesungguhan (50–79 Merit)')" class="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold rounded-lg">
-                <i class="fa-solid fa-download mr-1"></i> Muat Turun
-              </button>
-            </div>
-
-            <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/40 flex items-center justify-between">
-              <div>
-                <p class="font-bold text-amber-900">Sijil Al-Mutafawwiq</p>
-                <p class="text-xs text-slate-500">80 – 99 Merit · Kecemerlangan</p>
-              </div>
-              <button onclick="openCertificateModal('Al-Mutafawwiq', 'الْمُتَفَوِّق', 'Pengiktirafan Kecemerlangan (80–99 Merit)')" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg">
-                <i class="fa-solid fa-download mr-1"></i> Muat Turun
-              </button>
-            </div>
-
-            <div class="p-4 rounded-xl border border-amber-400 bg-amber-50 flex items-center justify-between">
-              <div>
-                <p class="font-bold text-amber-900">Sijil Al-Qudwah</p>
-                <p class="text-xs text-slate-500">100+ Merit · Kecemerlangan Tertinggi</p>
-              </div>
-              <button onclick="openCertificateModal('Al-Qudwah', 'الْقُدْوَة', 'Pengiktirafan Kecemerlangan Tertinggi (100+ Merit)')" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xs font-bold rounded-lg">
-                <i class="fa-solid fa-download mr-1"></i> Muat Turun
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- TAB: KUIZ INTERAKTIF -->
       <section id="tab-kuiz" class="tab-content hidden space-y-6">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
           <h3 class="font-bold text-emerald-900 text-lg">Cabaran Qudwah – <span class="font-arabic">تَحَدِّي الْقُدْوَةِ</span></h3>
-          <p class="text-xs text-slate-500 mt-1">Jawab kuiz bulanan untuk memperoleh 10 merit automatik.</p>
-          <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm">
-            <p class="font-semibold text-slate-700">Soalan Disember (Ulang Kaji Qudwah)</p>
-            <p class="mt-2">Berapakah merit yang diberikan bagi penyertaan kuiz bulanan yang menjawab kesemua 10 soalan dengan betul?</p>
+          <p class="text-xs text-slate-500">Jawab soalan bulanan untuk memperoleh 10 merit automatik.</p>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+            <p class="font-semibold text-slate-700">Soalan Bulanan</p>
+            <p class="mt-2">Berapakah merit yang diberikan bagi penyertaan kuiz bulanan yang menjawab betul semua soalan?</p>
             <div class="flex flex-wrap gap-2 mt-3">
-              <button onclick="alert('Jawapan kurang tepat, cuba lagi!')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100">5 Merit</button>
-              <button onclick="alert('Tahniah! Jawapan betul (+10 Merit).')" class="px-4 py-2 rounded-lg border border-emerald-600 bg-emerald-50 text-emerald-800 font-semibold">10 Merit</button>
-              <button onclick="alert('Jawapan kurang tepat, cuba lagi!')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100">15 Merit</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB: LENCANA QUDWAH -->
-      <section id="tab-lencana" class="tab-content hidden space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm">
-            <p class="font-arabic text-2xl text-emerald-800">الْمُبْتَدِئ</p>
-            <h4 class="font-bold text-slate-800">Al-Mubtadi' (20–49 Merit)</h4>
-            <p class="text-xs text-slate-500 mt-1">Pengiktirafan Permulaan · Lencana & Sijil digital.</p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl border border-teal-200 shadow-sm">
-            <p class="font-arabic text-2xl text-teal-800">الْمُجْتَهِد</p>
-            <h4 class="font-bold text-slate-800">Al-Mujtahid (50–79 Merit)</h4>
-            <p class="text-xs text-slate-500 mt-1">Pengiktirafan Kesungguhan · Penghargaan perhimpunan bulanan.</p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl border border-amber-200 shadow-sm">
-            <p class="font-arabic text-2xl text-amber-700">الْمُتَفَوِّق</p>
-            <h4 class="font-bold text-slate-800">Al-Mutafawwiq (80–99 Merit)</h4>
-            <p class="text-xs text-slate-500 mt-1">Pengiktirafan Kecemerlangan · Berpeluang Anugerah Karamah Insaniah.</p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl border border-amber-400 shadow-sm">
-            <p class="font-arabic text-2xl text-amber-600">الْقُدْوَة</p>
-            <h4 class="font-bold text-slate-800">Al-Qudwah (100+ Merit)</h4>
-            <p class="text-xs text-slate-500 mt-1">Kecemerlangan Tertinggi · Berpeluang Anugerah Jauhar Rabbani.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB: PENGESAHAN (GURU / ADMIN) -->
-      <section id="tab-pengesahan" class="tab-content hidden space-y-4">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <h3 class="font-bold text-emerald-
