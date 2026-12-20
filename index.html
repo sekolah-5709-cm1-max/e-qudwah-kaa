@@ -46,8 +46,9 @@
         @media print {
             .no-print { display: none !important; }
             .print-only { display: block !important; }
-            body { background: white; }
+            body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             #main-content { margin-left: 0 !important; padding: 0 !important; }
+            #cert-modal { position: static !important; background: transparent !important; padding: 0 !important; }
         }
         /* Smooth transitions */
         .fade-in { animation: fadeIn 0.25s ease-in-out; }
@@ -79,7 +80,7 @@
         <div class="p-5 border-b border-emerald-800/80">
             <div class="flex items-center space-x-3">
                 <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg overflow-hidden shrink-0">
-                    <img src="OIP (1).jpg" alt="Logo SMK Desa Cempaka" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/80x80/065f46/fbbf24?text=SMKDC';">
+                    <img src="OIP (1).jpg" alt="Logo SMK Desa Cempaka" class="w-full h-full object-contain" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='OIP (1).jpg.jpg';}else if(this.dataset.t==='1'){this.dataset.t='2';this.src='OIP (1).png';}else{this.onerror=null;this.src='https://placehold.co/80x80/065f46/fbbf24?text=SMKDC';}">
                 </div>
                 <div>
                     <h1 class="font-extrabold text-lg tracking-tight leading-none">e-QUDWAH</h1>
@@ -110,9 +111,14 @@
         </nav>
 
         <!-- Footer Info -->
-        <div class="p-4 border-t border-emerald-800/80 text-[11px] text-emerald-300 flex items-center justify-between">
-            <span><i class="fa-solid fa-database mr-1"></i> Mod Prototaip</span>
-            <button onclick="resetDemoData()" class="text-amber-300 hover:text-amber-200 underline text-[10px]">Reset Data</button>
+        <div class="p-4 border-t border-emerald-800/80 text-[11px] text-emerald-300 space-y-2">
+            <button onclick="openAssetModal()" class="w-full bg-emerald-800 hover:bg-emerald-700 text-amber-300 border border-emerald-600 py-1.5 px-2.5 rounded-lg font-semibold transition flex items-center justify-center">
+                <i class="fa-solid fa-images mr-1.5"></i> Tetapan Gambar & Logo
+            </button>
+            <div class="flex items-center justify-between pt-1">
+                <span><i class="fa-solid fa-database mr-1"></i> Mod Prototaip</span>
+                <button onclick="resetDemoData()" class="text-amber-300 hover:text-amber-200 underline text-[10px]">Reset Data</button>
+            </div>
         </div>
     </aside>
 
@@ -155,6 +161,27 @@
         </div>
     </div>
 
+    <!-- Modal: Tetapan Gambar & Logo (Simpan Kekal dalam Browser) -->
+    <div id="asset-modal" class="fixed inset-0 bg-slate-900/75 z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden fade-in">
+            <div class="bg-emerald-800 text-white px-5 py-3.5 flex items-center justify-between">
+                <h3 class="font-semibold text-sm sm:text-base"><i class="fa-solid fa-images mr-2 text-amber-400"></i>Tetapan Gambar, Logo & Lencana</h3>
+                <button onclick="closeModal('asset-modal')" class="hover:text-amber-300 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 max-h-[75vh] overflow-y-auto space-y-4">
+                <p class="text-xs text-slate-600 bg-amber-50 border border-amber-200 rounded-xl p-3">
+                    <i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i>
+                    Pilih gambar daripada komputer anda. Sistem akan <b>menyimpannya secara kekal</b> supaya gambar terus keluar tanpa perlu pening tentang nama fail!
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="asset-upload-grid"></div>
+            </div>
+            <div class="px-5 py-3 bg-slate-50 border-t flex justify-between items-center">
+                <button onclick="clearCustomAssets()" class="text-xs text-red-600 hover:underline font-medium">Padam Semua Gambar Tersimpan</button>
+                <button onclick="closeModal('asset-modal')" class="bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg">Selesai & Tutup</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal: Sebab Penolakan -->
     <div id="reject-modal" class="fixed inset-0 bg-slate-900/70 z-50 hidden items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden fade-in">
@@ -162,14 +189,14 @@
                 <h3 class="font-semibold text-sm"><i class="fa-solid fa-circle-xmark mr-2"></i>Tolak Rekod Merit</h3>
                 <button onclick="closeModal('reject-modal')" class="hover:text-red-200"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="p-5 space-y-3">
-                <p class="text-sm text-slate-600">Sila nyatakan sebab penolakan supaya murid/ibu bapa dapat menyemak semula.</p>
+            <div class="p-5">
                 <input type="hidden" id="reject-record-id">
-                <textarea id="reject-reason" rows="3" placeholder="Contoh: Sijil kurang jelas / Rekod aktiviti telah dihantar sebelum ini..." class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none"></textarea>
-                <div class="flex justify-end space-x-2 pt-2">
-                    <button onclick="closeModal('reject-modal')" class="px-4 py-2 text-sm rounded-lg border border-slate-300 hover:bg-slate-50">Batal</button>
-                    <button onclick="confirmReject()" class="px-4 py-2 text-sm rounded-lg bg-red-600 hover:bg-red-700 text-white font-medium">Sahkan Tolak</button>
-                </div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nyatakan Sebab Penolakan</label>
+                <textarea id="reject-reason" rows="3" placeholder="Contoh: Sijil kurang jelas atau tidak lengkap." class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none"></textarea>
+            </div>
+            <div class="px-5 py-3 bg-slate-50 border-t flex justify-end space-x-2">
+                <button onclick="closeModal('reject-modal')" class="px-4 py-2 text-xs rounded-lg border border-slate-300 font-medium">Batal</button>
+                <button onclick="confirmReject()" class="px-4 py-2 text-xs rounded-lg bg-red-600 hover:bg-red-500 text-white font-semibold">Sahkan Tolak</button>
             </div>
         </div>
     </div>
@@ -216,7 +243,7 @@
             { q: "Manakah antara berikut adab terhadap guru?", opts: ["Memotong percakapan guru", "Mendengar dengan tekun apabila guru mengajar", "Tidur di dalam kelas", "Meninggikan suara"], ans: 1 },
             { q: "Siapakah yang digelar 'Al-Amin' (yang dipercayai)?", opts: ["Nabi Musa AS", "Nabi Ibrahim AS", "Nabi Muhammad SAW", "Nabi Nuh AS"], ans: 2 },
             { q: "Apakah maksud ikhtilat yang perlu dijaga oleh murid KAA?", opts: ["Pergaulan bebas tanpa batas", "Batas pergaulan antara lelaki dan perempuan mengikut syariat", "Berbual kosong sepanjang masa", "Menjauhkan diri dari semua orang"], ans: 1 },
-            { q: "Dalam Bahasa Arab, 'اَلسَّلَامُ عَلَيْكُمْ' dijawab dengan...", opts: ["شُكْرًا", "عَفْوًا", "وَعَلَيْكُمُ السَّلَامُ", "مَعَ السَّلَامَةِ"], ans: 2 },
+            { q: "Dalam Bahasa Arab, 'اَلسَّلَامُ عَلَيْكُمْ' dijawab dengan...", opts: ["شُكْرًا", "عَفْوًا", "وَعَلَيْكُمُ السَّلَامُ", "مَعَ السَّلَامَةِ"], ans: 2 },
             { q: "Solat fardu sehari semalam berjumlah berapa rakaat?", opts: ["15 rakaat", "17 rakaat", "19 rakaat", "20 rakaat"], ans: 1 },
             { q: "Apakah sikap utama seorang murid yang ingin mencapai tahap Al-Qudwah?", opts: ["Sombong dengan kejayaan", "Istiqamah melakukan kebaikan dan berakhlak mulia", "Hanya belajar sebelum peperiksaan", "Meniru kerja sekolah rakan"], ans: 1 }
         ];
@@ -251,6 +278,7 @@
             certifiedBadges: {
                 "S002_qudwah": { disahkan: true, tarikh: "2026-12-16" }
             },
+            customAssets: {},
             monthlyQuizzes: generateDefaultMonthlyQuizzes(),
             quizResults: [
                 { studentId: "S002", bulan: "Disember", attempts: 1, bestScore: 10, completed: true, tarikh: "2026-12-14" },
@@ -296,13 +324,11 @@
         };
 
         let appData = JSON.parse(localStorage.getItem('equdwah_data_v1')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
-        // Pastikan struktur data kuiz bulanan sentiasa wujud walaupun data lama ada dalam localStorage
         if (!appData.monthlyQuizzes) {
             appData.monthlyQuizzes = generateDefaultMonthlyQuizzes();
             appData.activeQuizMonth = appData.activeQuizMonth || "Disember";
             appData.quizResults = appData.quizResults || [];
         }
-        // Pastikan tetapan tandatangan Pengetua & senarai pengesahan sijil sentiasa wujud
         if (!appData.principalSettings) {
             appData.principalSettings = {
                 nama: "Pn. Hjh. Zalehasemah binti Ahmad (A.S.K)",
@@ -310,12 +336,74 @@
                 signatureDataUrl: ""
             };
         }
-        if (!appData.certifiedBadges) {
-            appData.certifiedBadges = {};
-        }
+        if (!appData.certifiedBadges) appData.certifiedBadges = {};
+        if (!appData.customAssets) appData.customAssets = {};
+
         let currentRole = 'guru';
         let currentPage = 'dashboard';
         let selectedTeacherQuizMonth = appData.activeQuizMonth || "Disember";
+
+        function getAssetUrl(key, fallbackPath) {
+            return (appData.customAssets && appData.customAssets[key]) ? appData.customAssets[key] : fallbackPath;
+        }
+
+        function openAssetModal() {
+            const items = [
+                { key: 'logo', label: 'Logo SMK Desa Cempaka' },
+                { key: 'pengetua', label: 'Gambar Pengetua' },
+                { key: 'penyelaras', label: 'Gambar Penyelaras' },
+                { key: 'mubtadi', label: "Lencana Al-Mubtadi'" },
+                { key: 'mujtahid', label: 'Lencana Al-Mujtahid' },
+                { key: 'mutafawwiq', label: 'Lencana Al-Mutafawwiq' },
+                { key: 'qudwah', label: 'Lencana Al-Qudwah' }
+            ];
+            document.getElementById('asset-upload-grid').innerHTML = items.map(it => {
+                const hasCustom = !!(appData.customAssets && appData.customAssets[it.key]);
+                return `
+                    <div class="border border-slate-200 rounded-xl p-3 flex items-center space-x-3 bg-slate-50">
+                        <div class="w-12 h-12 rounded-lg bg-white border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
+                            ${hasCustom ? `<img src="${appData.customAssets[it.key]}" class="w-full h-full object-contain">` : `<i class="fa-regular fa-image text-slate-300 text-xl"></i>`}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-xs font-bold text-slate-800 truncate">${it.label}</p>
+                            <label class="inline-block mt-1 cursor-pointer bg-emerald-700 hover:bg-emerald-600 text-white text-[10px] font-semibold px-2.5 py-1 rounded-lg">
+                                <i class="fa-solid fa-upload mr-1"></i>${hasCustom ? 'Tukar' : 'Pilih Gambar'}
+                                <input type="file" accept="image/*" class="hidden" onchange="uploadCustomAsset(event, '${it.key}')">
+                            </label>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            openModal('asset-modal');
+        }
+
+        function uploadCustomAsset(e, key) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                appData.customAssets[key] = ev.target.result;
+                saveData();
+                applyCustomAssetsToStatic();
+                openAssetModal();
+                renderView(currentPage);
+                showToast("Gambar berjaya disimpan & dikemas kini!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearCustomAssets() {
+            appData.customAssets = {};
+            saveData();
+            openAssetModal();
+            renderView(currentPage);
+            showToast("Semua gambar tersimpan telah dipadam.", "info");
+        }
+
+        function applyCustomAssetsToStatic() {
+            const logoUrl = getAssetUrl('logo', 'OIP (1).jpg');
+            document.querySelectorAll('img[alt="Logo SMK Desa Cempaka"]').forEach(img => { img.src = logoUrl; });
+        }
 
         function saveData() {
             localStorage.setItem('equdwah_data_v1', JSON.stringify(appData));
@@ -486,7 +574,7 @@
                 <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-3xl p-6 text-white shadow-lg mb-6 flex flex-col md:flex-row items-center gap-6 relative overflow-hidden">
                     <div class="absolute -right-8 -top-8 w-40 h-40 bg-amber-500/15 rounded-full blur-2xl"></div>
                     <div class="w-24 h-24 sm:w-28 sm:h-28 bg-white rounded-2xl p-2 shadow-xl shrink-0 flex items-center justify-center relative z-10">
-                        <img src="OIP (1).jpg" alt="Logo SMK Desa Cempaka" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/150x150/065f46/fbbf24?text=LOGO+SMKDC';">
+                        <img src="${getAssetUrl('logo', 'OIP (1).jpg')}" alt="Logo SMK Desa Cempaka" class="w-full h-full object-contain" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='OIP (1).jpg.jpg';}else if(this.dataset.t==='1'){this.dataset.t='2';this.src='OIP (1).png';}else{this.onerror=null;this.src='https://placehold.co/150x150/065f46/fbbf24?text=LOGO+SMKDC';}">
                     </div>
                     <div class="text-center md:text-left relative z-10 flex-1">
                         <span class="inline-block bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-semibold px-3 py-0.5 rounded-full mb-2">
@@ -501,7 +589,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center space-x-4">
                         <div class="w-20 h-24 rounded-xl overflow-hidden border-2 border-emerald-700/20 shadow-sm shrink-0 bg-slate-100">
-                            <img src="photo_6143143448219948261_x.jpg" alt="Pn. Hjh. Zalehasemah binti Ahmad" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/120x150/065f46/ffffff?text=Pengetua';">
+                            <img src="${getAssetUrl('pengetua', 'photo_6143143448219948261_x.jpg')}" alt="Pn. Hjh. Zalehasemah binti Ahmad" class="w-full h-full object-cover object-top" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='photo_6143143448219948261_x.jpg.jpg';}else if(this.dataset.t==='1'){this.dataset.t='2';this.src='photo_6143143448219948261_x.png';}else{this.onerror=null;this.src='https://placehold.co/120x150/065f46/ffffff?text=Pengetua';}">
                         </div>
                         <div>
                             <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full mb-1">Penaung / Pengetua</span>
@@ -511,7 +599,7 @@
                     </div>
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center space-x-4">
                         <div class="w-20 h-24 rounded-xl overflow-hidden border-2 border-amber-500/30 shadow-sm shrink-0 bg-slate-100">
-                            <img src="photo_6143143448219948260_y.jpg" alt="Pn. Nor Hashimah binti Idrus" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/120x150/d97706/ffffff?text=Penyelaras';">
+                            <img src="${getAssetUrl('penyelaras', 'photo_6143143448219948260_y.jpg')}" alt="Pn. Nor Hashimah binti Idrus" class="w-full h-full object-cover object-top" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='photo_6143143448219948260_y.jpg.jpg';}else if(this.dataset.t==='1'){this.dataset.t='2';this.src='photo_6143143448219948260_y.png';}else{this.onerror=null;this.src='https://placehold.co/120x150/d97706/ffffff?text=Penyelaras';}">
                         </div>
                         <div>
                             <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full mb-1">Pengurusan / Pentadbir KAA</span>
@@ -705,7 +793,6 @@
             const perkara = document.getElementById('rekod-perkara').value.trim();
             const merit = Number(document.getElementById('rekod-nilai').value);
 
-            // Semakan had Sahsiah Terpuji
             if (kategori === 'Sahsiah Terpuji') {
                 const sameMonth = appData.records.filter(r => r.studentId === studentId && r.kategori === 'Sahsiah Terpuji' && r.bulan === bulan);
                 const sameDay = sameMonth.filter(r => r.tarikh === tarikh);
@@ -719,7 +806,6 @@
                 }
             }
 
-            // Semakan rekod berganda (aktiviti sama tarikh sama)
             const dup = appData.records.find(r => r.studentId === studentId && r.tarikh === tarikh && r.perkara.toLowerCase() === perkara.toLowerCase());
             if (dup) {
                 showToast("Amaran: Rekod yang sama pada tarikh ini telah wujud dalam sistem.", "error");
@@ -743,7 +829,6 @@
         // ============================================================
         function renderPengesahan(el) {
             const pending = appData.records.filter(r => r.status === 'Menunggu Pengesahan');
-            const history = appData.records.filter(r => r.status !== 'Menunggu Pengesahan').slice().reverse().slice(0, 8);
 
             el.innerHTML = `
                 <div class="mb-6">
@@ -792,7 +877,6 @@
                     </div>`}
                 </div>
 
-                <!-- Sejarah Pengesahan Terkini -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50">
                         <h3 class="font-bold text-slate-700 text-sm">Pencalonan Sahabat Qudwah (Paparan Guru Sahaja — Rahsia)</h3>
@@ -885,7 +969,6 @@
             const myNomCount = appData.nominations.filter(n => n.nominatorId === s.id && n.bulan === '2026-12').length;
 
             el.innerHTML = `
-                <!-- Kad Pelajar Utama -->
                 <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-6 relative overflow-hidden">
                     <div class="absolute -right-10 -top-10 w-44 h-44 bg-amber-500/20 rounded-full blur-2xl"></div>
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
@@ -906,7 +989,6 @@
                         </div>
                     </div>
 
-                    <!-- Pecahan Kategori -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 relative z-10">
                         ${Object.entries(breakdown).map(([k, v]) => `
                             <div class="bg-white/10 rounded-xl p-3 border border-white/10">
@@ -917,7 +999,6 @@
                     </div>
                 </div>
 
-                <!-- Lencana Diperoleh & Muat Turun Sijil -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-6">
                     <h3 class="font-bold text-slate-800 mb-4"><i class="fa-solid fa-award text-amber-600 mr-2"></i>Lencana & Sijil Digital Saya</h3>
                     ${earnedBadges.length === 0 ? `<p class="text-sm text-slate-500">Kumpul sekurang-kurangnya 20 merit untuk membuka lencana pertama (Al-Mubtadi').</p>` : `
@@ -941,7 +1022,6 @@
                     `}
                 </div>
 
-                <!-- Borang Muat Naik Evidens & Sahabat Qudwah -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                     <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
                         <h3 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-cloud-arrow-up text-emerald-700 mr-2"></i>Muat Naik Evidens Aktiviti KAA</h3>
@@ -974,7 +1054,6 @@
                     </div>
                 </div>
 
-                <!-- Sejarah Rekod Peribadi -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <div class="px-5 py-4 border-b border-slate-100 bg-slate-50 font-bold text-sm text-slate-700">Sejarah Rekod Merit Saya</div>
                     <div class="overflow-x-auto">
@@ -1013,7 +1092,6 @@
             const fileInput = document.getElementById('ev-file');
             const sId = appData.currentUserStudentId;
 
-            // Semak rekod berganda
             if (appData.records.some(r => r.studentId === sId && r.tarikh === tarikh && r.perkara.toLowerCase() === nama.toLowerCase())) {
                 showToast("Rekod aktiviti yang sama pada tarikh ini telah dihantar.", "error");
                 return;
@@ -1077,6 +1155,7 @@
                             <i class="fa-solid fa-clock mr-1"></i> Menunggu Tandatangan Pengetua
                         </div>
                     `}
+                    <img src="${getAssetUrl('logo', 'OIP (1).jpg')}" alt="Logo SMK Desa Cempaka" class="w-20 h-20 object-contain mx-auto mb-3 drop-shadow-sm" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='OIP (1).jpg.jpg';}else if(this.dataset.t==='1'){this.dataset.t='2';this.src='OIP (1).png';}else{this.onerror=null;this.src='https://placehold.co/100x100/065f46/fbbf24?text=SMKDC';}">
                     <p class="font-arabic text-3xl text-emerald-800 font-bold mb-1">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
                     <p class="text-xs uppercase tracking-[0.25em] text-amber-700 font-bold mt-2">Sijil Penghargaan e-QUDWAH</p>
                     <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-1">SMK DESA CEMPAKA</h2>
@@ -1089,7 +1168,13 @@
                     </div>
 
                     <p class="text-sm text-slate-600">telah berjaya dianugerahkan Lencana Digital Tahap</p>
-                    <div class="my-3">
+                    <div class="my-3 flex flex-col items-center">
+                        <div class="w-28 h-28 mb-2 rounded-full overflow-hidden shadow-md border-2 border-amber-400/50 bg-white flex items-center justify-center p-1">
+                            <img src="${getAssetUrl(b.id, b.id + '.jpg')}"
+                                 alt="Lencana ${b.nama}"
+                                 class="w-full h-full object-contain"
+                                 onerror="if(!this.dataset.tryPng){this.dataset.tryPng='1';this.src='${b.id}.png';}else{this.onerror=null;this.src='https://placehold.co/120x120/065f46/fbbf24?text=${encodeURIComponent(b.nama)}';}">
+                        </div>
                         <span class="font-arabic text-3xl font-bold block" style="color:${b.hex}">${b.arab}</span>
                         <span class="text-xl font-extrabold tracking-wide" style="color:${b.hex}">${b.nama.toUpperCase()}</span>
                     </div>
@@ -1127,10 +1212,7 @@
                     const key = `${s.id}_${b.id}`;
                     const cert = appData.certifiedBadges[key];
                     eligibleList.push({
-                        key,
-                        student: s,
-                        badge: b,
-                        merit: m,
+                        key, student: s, badge: b, merit: m,
                         disahkan: !!(cert && cert.disahkan),
                         tarikh: cert ? cert.tarikh : '-'
                     });
@@ -1143,7 +1225,6 @@
                     <p class="text-sm text-slate-500 mt-1">Lukis tandatangan digital, kemaskini butiran rasmi Pengetua, dan sahkan sijil lencana murid secara individu atau pukal.</p>
                 </div>
 
-                <!-- Tetapan Tandatangan Digital Pengetua -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-6">
                     <h3 class="font-bold text-slate-800 mb-4"><i class="fa-solid fa-signature text-emerald-700 mr-2"></i>Tetapan Tandatangan Digital Rasmi</h3>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -1181,7 +1262,6 @@
                     </div>
                 </div>
 
-                <!-- Senarai Pengesahan Sijil Lencana Murid -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
                         <div>
@@ -1276,9 +1356,7 @@
                 e.preventDefault();
             };
 
-            const endDraw = () => {
-                isDrawingSig = false;
-            };
+            const endDraw = () => { isDrawingSig = false; };
 
             canvas.addEventListener('mousedown', startDraw);
             canvas.addEventListener('mousemove', moveDraw);
@@ -1337,7 +1415,7 @@
         }
 
         // ============================================================
-        // 8. PAPARAN: LENCANA QUDWAH (PRIVASI MERIT TERPELIHARA)
+        // 8. PAPARAN: LENCANA QUDWAH
         // ============================================================
         function renderLencana(el) {
             el.innerHTML = `
@@ -1384,21 +1462,16 @@
         }
 
         // ============================================================
-        // 9. PAPARAN: KUIZ INTERAKTIF (تَحَدِّي الْقُدْوَةِ)
+        // 9. PAPARAN: KUIZ INTERAKTIF
         // ============================================================
         function renderKuiz(el) {
-            if (currentRole === 'guru') {
-                renderKuizGuru(el);
-            } else {
-                renderKuizMurid(el);
-            }
+            if (currentRole === 'guru') renderKuizGuru(el);
+            else renderKuizMurid(el);
         }
 
         function renderKuizGuru(el) {
             const bulanList = Object.keys(appData.monthlyQuizzes);
-            if (!appData.monthlyQuizzes[selectedTeacherQuizMonth]) {
-                selectedTeacherQuizMonth = bulanList[0];
-            }
+            if (!appData.monthlyQuizzes[selectedTeacherQuizMonth]) selectedTeacherQuizMonth = bulanList[0];
             const quiz = appData.monthlyQuizzes[selectedTeacherQuizMonth];
             const isActiveMonth = appData.activeQuizMonth === selectedTeacherQuizMonth;
             const results = (appData.quizResults || []).filter(r => r.bulan === selectedTeacherQuizMonth);
@@ -1417,7 +1490,6 @@
                     </div>
                 </div>
 
-                <!-- Pilihan Bulan & Subtopik -->
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 mb-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
@@ -1433,7 +1505,6 @@
                     </div>
                 </div>
 
-                <!-- Senarai Soalan Boleh Sunting -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-6">
                     <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-5">
                         <h3 class="font-bold text-slate-800"><i class="fa-solid fa-pen-to-square text-emerald-700 mr-2"></i>Senarai Soalan (${quiz.questions.length} soalan)</h3>
@@ -1460,7 +1531,7 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     ${['A', 'B', 'C', 'D'].map((label, oIdx) => `
                                         <div class="flex items-center space-x-2 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
-                                            <input type="radio" name="correct_${idx}" value="${oIdx}" ${sq.ans === oIdx ? 'checked' : ''} class="text-emerald-700 focus:ring-emerald-600" title="Tanda sebagai jawapan betul">
+                                            <input type="radio" name="correct_${idx}" value="${oIdx}" ${sq.ans === oIdx ? 'checked' : ''} class="text-emerald-700 focus:ring-emerald-600">
                                             <span class="text-xs font-bold text-slate-500 w-4">${label}.</span>
                                             <input type="text" class="quiz-q-opt flex-1 text-xs py-1 focus:outline-none" value="${(sq.opts[oIdx] || '').replace(/"/g, '&quot;')}" placeholder="Pilihan ${label}">
                                         </div>
@@ -1477,7 +1548,6 @@
                     </div>
                 </div>
 
-                <!-- Rekod Penyertaan & Skor Murid -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <div class="px-5 py-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
                         <h3 class="font-bold text-sm text-slate-700"><i class="fa-solid fa-users-viewfinder text-amber-600 mr-2"></i>Rekod Penyertaan & Skor Murid (${selectedTeacherQuizMonth})</h3>
@@ -1594,7 +1664,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <!-- Senarai Subtopik Bulanan -->
                     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 h-fit">
                         <h3 class="font-bold text-sm text-slate-800 mb-3"><i class="fa-regular fa-calendar-days text-emerald-700 mr-2"></i>Jadual Subtopik Bulanan</h3>
                         <div class="space-y-1.5 text-xs">
@@ -1607,7 +1676,6 @@
                         </div>
                     </div>
 
-                    <!-- Ruang Menjawab Kuiz -->
                     <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-5">
                             <div>
@@ -1700,35 +1768,8 @@
             renderKuizMurid(document.getElementById('view-container'));
         }
 
-        function submitQuiz(e) {
-            e.preventDefault();
-            const s = appData.students.find(x => x.id === appData.currentUserStudentId);
-            let score = 0;
-            SOALAN_KUIZ.forEach((sq, idx) => {
-                const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
-                if (chosen && Number(chosen.value) === sq.ans) score++;
-            });
-
-            s.quizAttempts++;
-            if (score === 10) {
-                s.quizCompletedMonth = true;
-                appData.records.push({
-                    id: "R" + Date.now(), studentId: s.id,
-                    tarikh: new Date().toISOString().split('T')[0], bulan: "2026-12",
-                    kategori: "Kuiz Interaktif Bulanan", perkara: "Cabaran Qudwah: Ulang Kaji Qudwah (10/10)",
-                    merit: 10, status: "Disahkan", oleh: "Sistem", evidens: null, sebab: ""
-                });
-                saveData();
-                showToast("Mabruk! Skor anda 10/10. +10 Merit dimasukkan secara automatik!", "success");
-            } else {
-                saveData();
-                showToast(`Skor anda ${score}/10. Perlu 10/10 untuk merit. Baki cubaan: ${2 - s.quizAttempts}.`, "info");
-            }
-            renderKuiz(document.getElementById('view-container'));
-        }
-
         // ============================================================
-        // 10. PAPARAN: SENARAI MURID & LAPORAN (GURU)
+        // 10. PAPARAN: SENARAI MURID & LAPORAN
         // ============================================================
         function renderLaporan(el) {
             el.innerHTML = `
@@ -1742,13 +1783,11 @@
                     </button>
                 </div>
 
-                <!-- Header Khas Cetakan -->
                 <div class="hidden print-only mb-4 text-center border-b-2 border-emerald-800 pb-3">
                     <h1 class="text-xl font-bold">LAPORAN PENCAPAIAN e-QUDWAH KAA</h1>
                     <p class="text-sm">SMK Desa Cempaka • Tarikh Cetakan: ${new Date().toLocaleDateString('ms-MY')}</p>
                 </div>
 
-                <!-- Penapis -->
                 <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 mb-5 flex flex-wrap gap-3 no-print">
                     <input type="text" id="filter-search" oninput="filterLaporanTable()" placeholder="Cari nama murid..." class="flex-1 min-w-[200px] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
                     <select id="filter-kelas" onchange="filterLaporanTable()" class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
@@ -1812,7 +1851,8 @@
         window.onload = function () {
             renderNavMenu();
             renderView(currentPage);
+            applyCustomAssetsToStatic();
         };
     </script>
 </body>
-</html>                        
+</html>                                                
