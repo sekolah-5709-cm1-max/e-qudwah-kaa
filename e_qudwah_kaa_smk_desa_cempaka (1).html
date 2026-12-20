@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-QUDWAH: KAA SMK Desa Cempaka</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Amiri untuk tulisan Arab -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        gold: {
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .font-arabic { font-family: 'Amiri', serif; }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        /* Print Styles */
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white; }
+            #main-content { margin-left: 0 !important; padding: 0 !important; }
+        }
+        /* Smooth transitions */
+        .fade-in { animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Mobile Header -->
+    <div class="lg:hidden bg-emerald-800 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md no-print">
+        <div class="flex items-center space-x-3">
+            <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-emerald-700 focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            <div>
+                <h1 class="font-bold text-base leading-tight">e-QUDWAH</h1>
+                <p class="text-[11px] text-emerald-200">KAA SMK Desa Cempaka</p>
+            </div>
+        </div>
+        <span id="mobile-role-badge" class="text-xs bg-amber-600 px-2.5 py-1 rounded-full font-medium">Guru</span>
+    </div>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden no-print"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-emerald-900 text-white z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col shadow-xl no-print">
+        <!-- Brand Header -->
+        <div class="p-5 border-b border-emerald-800/80">
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg overflow-hidden shrink-0">
+                    <img src="OIP (1).jpg" alt="Logo SMK Desa Cempaka" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/80x80/065f46/fbbf24?text=SMKDC';">
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg tracking-tight leading-none">e-QUDWAH</h1>
+                    <p class="text-[11px] text-emerald-200 mt-1">KAA SMK Desa Cempaka</p>
+                </div>
+            </div>
+            <p class="text-[10px] text-amber-300 mt-3 italic leading-relaxed">
+                #QudwahHasanah, Sahsiah Terbilang<br>
+                #DesaCempakaDinamikCemerlang
+            </p>
+        </div>
+
+        <!-- Role Switcher -->
+        <div class="p-4 border-b border-emerald-800/80 bg-emerald-950/40">
+            <label class="block text-[10px] uppercase tracking-wider text-emerald-300 font-semibold mb-1.5">
+                <i class="fa-solid fa-user-gear mr-1"></i> Penukar Peranan (Simulasi)
+            </label>
+            <select id="role-switcher" onchange="switchRole(this.value)" class="w-full bg-emerald-800 border border-emerald-700 text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer">
+                <option value="guru">👨‍🏫 Guru / Penyelaras KAA</option>
+                <option value="pengetua">🏛️ Pentadbir / Pengetua</option>
+                <option value="murid">🎓 Murid / Ibu Bapa (Aiman Hakim)</option>
+            </select>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav id="nav-menu" class="flex-1 overflow-y-auto p-3 space-y-1 text-sm">
+            <!-- Dinamik dijana oleh JS -->
+        </nav>
+
+        <!-- Footer Info -->
+        <div class="p-4 border-t border-emerald-800/80 text-[11px] text-emerald-300 flex items-center justify-between">
+            <span><i class="fa-solid fa-database mr-1"></i> Mod Prototaip</span>
+            <button onclick="resetDemoData()" class="text-amber-300 hover:text-amber-200 underline text-[10px]">Reset Data</button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="lg:ml-64 min-h-screen p-4 sm:p-6 lg:p-8 transition-all">
+        <!-- Toast Notification Container -->
+        <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 no-print"></div>
+
+        <!-- Dynamic View Container -->
+        <div id="view-container" class="max-w-7xl mx-auto fade-in">
+            <!-- Kandungan halaman dipaparkan di sini -->
+        </div>
+    </main>
+
+    <!-- Modal: Pratonton Evidens (Inline Viewer) -->
+    <div id="evidence-modal" class="fixed inset-0 bg-slate-900/70 z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden fade-in">
+            <div class="bg-emerald-800 text-white px-5 py-3.5 flex items-center justify-between">
+                <h3 class="font-semibold text-sm sm:text-base"><i class="fa-regular fa-image mr-2"></i>Pratonton Evidens & Sijil</h3>
+                <button onclick="closeModal('evidence-modal')" class="hover:text-amber-300 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="evidence-modal-body" class="p-5 max-h-[75vh] overflow-y-auto"></div>
+            <div id="evidence-modal-footer" class="px-5 py-3 bg-slate-50 border-t flex justify-end space-x-2"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Sijil Digital Lencana -->
+    <div id="cert-modal" class="fixed inset-0 bg-slate-900/75 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden fade-in">
+            <div class="bg-emerald-800 text-white px-5 py-3 flex items-center justify-between no-print">
+                <h3 class="font-semibold text-sm"><i class="fa-solid fa-award mr-2 text-amber-400"></i>Sijil Digital Lencana e-QUDWAH</h3>
+                <div class="flex items-center space-x-2">
+                    <button onclick="window.print()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs px-3 py-1.5 rounded-lg font-medium">
+                        <i class="fa-solid fa-print mr-1"></i> Cetak / Simpan PDF
+                    </button>
+                    <button onclick="closeModal('cert-modal')" class="hover:text-amber-300 text-lg px-1"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div id="cert-modal-body" class="p-6 sm:p-10 bg-white"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Sebab Penolakan -->
+    <div id="reject-modal" class="fixed inset-0 bg-slate-900/70 z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden fade-in">
+            <div class="bg-red-700 text-white px-5 py-3.5 flex items-center justify-between">
+                <h3 class="font-semibold text-sm"><i class="fa-solid fa-circle-xmark mr-2"></i>Tolak Rekod Merit</h3>
+                <button onclick="closeModal('reject-modal')" class="hover:text-red-200"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-3">
+                <p class="text-sm text-slate-600">Sila nyatakan sebab penolakan supaya murid/ibu bapa dapat menyemak semula.</p>
+                <input type="hidden" id="reject-record-id">
+                <textarea id="reject-reason" rows="3" placeholder="Contoh: Sijil kurang jelas / Rekod aktiviti telah dihantar sebelum ini..." class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none"></textarea>
+                <div class="flex justify-end space-x-2 pt-2">
+                    <button onclick="closeModal('reject-modal')" class="px-4 py-2 text-sm rounded-lg border border-slate-300 hover:bg-slate-50">Batal</button>
+                    <button onclick="confirmReject()" class="px-4 py-2 text-sm rounded-lg bg-red-600 hover:bg-red-700 text-white font-medium">Sahkan Tolak</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // ============================================================
+        // 1. DATA ASAS & KONFIGURASI SISTEM
+        // ============================================================
+        const AMALAN_SAHSIAH = [
+            "Budaya memberi salam",
+            "Bercakap sopan dengan guru dan rakan",
+            "Menjaga penampilan diri",
+            "Menjaga ikhtilat dan pergaulan",
+            "Membantu rakan dan menunjukkan akhlak mulia",
+            "Menghormati guru",
+            "Menjaga kebersihan diri dan sekolah",
+            "Sentiasa menyiapkan kerja sekolah",
+            "Membantu guru",
+            "Sentiasa menunjukkan keyakinan yang tinggi",
+            "Berkepimpinan tinggi"
+        ];
+
+        const SUBTOPIK_KUIZ = [
+            { bulan: "Januari", topik: "Akidah" },
+            { bulan: "Februari", topik: "Fiqah dan Ibadah" },
+            { bulan: "Mac", topik: "Bahasa Arab" },
+            { bulan: "April", topik: "Akhlak dan Adab" },
+            { bulan: "Mei", topik: "Al-Quran dan Tajwid" },
+            { bulan: "Jun", topik: "Bahasa Arab" },
+            { bulan: "Julai", topik: "Adab Menuntut Ilmu" },
+            { bulan: "Ogos", topik: "Bahasa Arab" },
+            { bulan: "September", topik: "Fardu Ain" },
+            { bulan: "Oktober", topik: "Hadis" },
+            { bulan: "November", topik: "Kepimpinan Islam" },
+            { bulan: "Disember", topik: "Ulang Kaji Qudwah" }
+        ];
+
+        const SOALAN_KUIZ_DEFAULT = [
+            { q: "Apakah maksud 'Qudwah Hasanah'?", opts: ["Akhlak buruk", "Contoh teladan yang baik", "Ilmu pengetahuan", "Hukuman adil"], ans: 1 },
+            { q: "Berapakah jumlah rukun iman dalam Islam?", opts: ["5 perkara", "6 perkara", "7 perkara", "10 perkara"], ans: 1 },
+            { q: "Kalimah 'كِتَابٌ' (Kitabun) dalam Bahasa Arab bermaksud...", opts: ["Pen", "Meja", "Buku", "Sekolah"], ans: 2 },
+            { q: "Apakah hukum memberi salam sesama Muslim?", opts: ["Wajib", "Sunat", "Harus", "Makruh"], ans: 1 },
+            { q: "Manakah antara berikut adab terhadap guru?", opts: ["Memotong percakapan guru", "Mendengar dengan tekun apabila guru mengajar", "Tidur di dalam kelas", "Meninggikan suara"], ans: 1 },
+            { q: "Siapakah yang digelar 'Al-Amin' (yang dipercayai)?", opts: ["Nabi Musa AS", "Nabi Ibrahim AS", "Nabi Muhammad SAW", "Nabi Nuh AS"], ans: 2 },
+            { q: "Apakah maksud ikhtilat yang perlu dijaga oleh murid KAA?", opts: ["Pergaulan bebas tanpa batas", "Batas pergaulan antara lelaki dan perempuan mengikut syariat", "Berbual kosong sepanjang masa", "Menjauhkan diri dari semua orang"], ans: 1 },
+            { q: "Dalam Bahasa Arab, 'اَلسَّلَامُ عَلَيْكُمْ' dijawab dengan...", opts: ["شُكْرًا", "عَفْوًا", "وَعَلَيْكُمُ السَّلَامُ", "مَعَ السَّلَامَةِ"], ans: 2 },
+            { q: "Solat fardu sehari semalam berjumlah berapa rakaat?", opts: ["15 rakaat", "17 rakaat", "19 rakaat", "20 rakaat"], ans: 1 },
+            { q: "Apakah sikap utama seorang murid yang ingin mencapai tahap Al-Qudwah?", opts: ["Sombong dengan kejayaan", "Istiqamah melakukan kebaikan dan berakhlak mulia", "Hanya belajar sebelum peperiksaan", "Meniru kerja sekolah rakan"], ans: 1 }
+        ];
+
+        function generateDefaultMonthlyQuizzes() {
+            const obj = {};
+            SUBTOPIK_KUIZ.forEach(item => {
+                obj[item.bulan] = {
+                    bulan: item.bulan,
+                    topik: item.topik,
+                    questions: JSON.parse(JSON.stringify(SOALAN_KUIZ_DEFAULT))
+                };
+            });
+            return obj;
+        }
+
+        const TAHAP_LENCANA = [
+            { id: 'qudwah', nama: "Al-Qudwah", arab: "الْقُدْوَة", min: 100, max: 9999, warna: "bg-amber-100 text-amber-800 border-amber-300", ikon: "fa-crown", hex: "#d97706", desc: "Pengiktirafan Kecemerlangan Tertinggi • Layak dipertimbangkan untuk Anugerah Jauhar Rabbani" },
+            { id: 'mutafawwiq', nama: "Al-Mutafawwiq", arab: "الْمُتَفَوِّق", min: 80, max: 99, warna: "bg-emerald-100 text-emerald-800 border-emerald-300", ikon: "fa-star", hex: "#059669", desc: "Pengiktirafan Kecemerlangan • Layak dipertimbangkan untuk Anugerah Karamah Insaniah" },
+            { id: 'mujtahid', nama: "Al-Mujtahid", arab: "الْمُجْتَهِد", min: 50, max: 79, warna: "bg-blue-100 text-blue-800 border-blue-300", ikon: "fa-medal", hex: "#2563eb", desc: "Pengiktirafan Kesungguhan • Penghargaan dalam perhimpunan bulanan" },
+            { id: 'mubtadi', nama: "Al-Mubtadi'", arab: "الْمُبْتَدِئ", min: 20, max: 49, warna: "bg-slate-100 text-slate-700 border-slate-300", ikon: "fa-seedling", hex: "#475569", desc: "Pengiktirafan Permulaan • Lencana digital dan sijil Al-Mubtadi'" }
+        ];
+
+        const DEFAULT_DATA = {
+            currentUserStudentId: "S001",
+            activeQuizMonth: "Disember",
+            principalSettings: {
+                nama: "Pn. Hjh. Zalehasemah binti Ahmad (A.S.K)",
+                jawatan: "Pengetua, SMK Desa Cempaka",
+                signatureDataUrl: ""
+            },
+            certifiedBadges: {
+                "S002_qudwah": { disahkan: true, tarikh: "2026-12-16" }
+            },
+            monthlyQuizzes: generateDefaultMonthlyQuizzes(),
+            quizResults: [
+                { studentId: "S002", bulan: "Disember", attempts: 1, bestScore: 10, completed: true, tarikh: "2026-12-14" },
+                { studentId: "S004", bulan: "Disember", attempts: 2, bestScore: 10, completed: true, tarikh: "2026-12-12" },
+                { studentId: "S006", bulan: "Disember", attempts: 1, bestScore: 10, completed: true, tarikh: "2026-12-15" }
+            ],
+            students: [
+                { id: "S001", nama: "Aiman Hakim bin Ahmad", kelas: "3 KAA", ic: "110512-05-1234", quizAttempts: 0, quizCompletedMonth: false },
+                { id: "S002", nama: "Nurul Izzah binti Ismail", kelas: "3 KAA", ic: "110820-05-2345", quizAttempts: 1, quizCompletedMonth: true },
+                { id: "S003", nama: "Muhammad Danish bin Rosli", kelas: "2 KAA", ic: "120315-05-3456", quizAttempts: 0, quizCompletedMonth: false },
+                { id: "S004", nama: "Siti Khadijah binti Yusof", kelas: "2 KAA", ic: "121104-05-4567", quizAttempts: 2, quizCompletedMonth: true },
+                { id: "S005", nama: "Ahmad Firdaus bin Hassan", kelas: "1 KAA", ic: "130228-05-5678", quizAttempts: 0, quizCompletedMonth: false },
+                { id: "S006", nama: "Aisyah Humaira binti Karim", kelas: "1 KAA", ic: "130719-05-6789", quizAttempts: 1, quizCompletedMonth: true }
+            ],
+            records: [
+                { id: "R101", studentId: "S001", tarikh: "2026-12-05", bulan: "2026-12", kategori: "Sahsiah Terpuji", perkara: "Budaya memberi salam", merit: 5, status: "Disahkan", oleh: "Ustaz Razak", evidens: null, sebab: "" },
+                { id: "R102", studentId: "S001", tarikh: "2026-12-10", bulan: "2026-12", kategori: "Penglibatan Aktiviti KAA", perkara: "Program Qiamullail Perdana KAA", merit: 15, status: "Disahkan", oleh: "Murid", evidens: "https://placehold.co/600x400/065f46/ffffff?text=Sijil+Qiamullail+Perdana+KAA", sebab: "" },
+                { id: "R103", studentId: "S001", tarikh: "2026-12-12", bulan: "2026-12", kategori: "Merit Pencapaian", perkara: "Gred A Peperiksaan Bahasa Arab", merit: 20, status: "Disahkan", oleh: "Ustazah Aminah", evidens: "https://placehold.co/600x400/d97706/ffffff?text=Keputusan+Peperiksaan+BA:+A", sebab: "" },
+                { id: "R104", studentId: "S001", tarikh: "2026-12-18", bulan: "2026-12", kategori: "Penglibatan Aktiviti KAA", perkara: "Minggu Bahasa Arab (Pertandingan Kalam Jamaie)", merit: 15, status: "Menunggu Pengesahan", oleh: "Murid", evidens: "https://placehold.co/600x400/064e3b/ffffff?text=Bukti+Gambar+Kalam+Jamaie", sebab: "" },
+                { id: "R105", studentId: "S002", tarikh: "2026-12-02", bulan: "2026-12", kategori: "Merit Pencapaian", perkara: "Johan Tilawah Al-Quran Peringkat Daerah", merit: 20, status: "Disahkan", oleh: "Ustaz Razak", evidens: null, sebab: "" },
+                { id: "R106", studentId: "S002", tarikh: "2026-12-04", bulan: "2026-12", kategori: "Merit Pencapaian", perkara: "Gred A Peperiksaan Bahasa Arab", merit: 20, status: "Disahkan", oleh: "Ustazah Aminah", evidens: null, sebab: "" },
+                { id: "R107", studentId: "S002", tarikh: "2026-12-06", bulan: "2026-12", kategori: "Penglibatan Aktiviti KAA", perkara: "Kem Kepimpinan Nuqaba' KAA", merit: 15, status: "Disahkan", oleh: "Murid", evidens: null, sebab: "" },
+                { id: "R108", studentId: "S002", tarikh: "2026-12-09", bulan: "2026-12", kategori: "Penglibatan Aktiviti KAA", perkara: "Majlis Bacaan Yasin & Solat Hajat", merit: 15, status: "Disahkan", oleh: "Murid", evidens: null, sebab: "" },
+                { id: "R109", studentId: "S002", tarikh: "2026-12-11", bulan: "2026-12", kategori: "Penglibatan Aktiviti KAA", perkara: "Program Dakwah Remaja", merit: 15, status: "Disahkan", oleh: "Ustaz Razak", evidens: null, sebab: "" },
+                { id: "R110", studentId: "S002", tarikh: "2026-12-14", bulan: "2026-12", kategori: "Kuiz Interaktif Bulanan", perkara: "Cabaran Qudwah: Ulang Kaji Qudwah (10/10)", merit: 10, status: "Disahkan", oleh: "Sistem", evidens: null, sebab: "" },
+                { id: "R111", studentId: "S002", tarikh: "2026-12-15", bulan: "2026-12", kategori: "Sahsiah Terpuji", perkara: "Berkepimpinan tinggi", merit: 5, status: "Disahkan", oleh: "Ustaz Razak", evidens: null, sebab: "" },
+                { id: "R112", studentId: "S003", tarikh: "2026-12-08", bulan: "2026-12", kategori: "Penglibatan Aktiviti KAA", perkara: "Gotong-Royong Surau Al-Muttaqin", merit: 15, status: "Disahkan", oleh: "Murid", evidens: "https://placehold.co/600x400/0f766e/ffffff?text=Evidens+Gotong+Royong+Surau", sebab: "" },
+                { id: "R113", studentId: "S003", tarikh: "2026-12-19", bulan: "2026-12", kategori: "Merit Pencapaian", perkara: "Naib Johan Syarahan Agama", merit: 15, status: "Menunggu Pengesahan", oleh: "Murid", evidens: "https://placehold.co/600x400/b45309/ffffff?text=Sijil+Naib+Johan+Syarahan", sebab: "" },
+                { id: "R114", studentId: "S004", tarikh: "2026-12-01", bulan: "2026-12", kategori: "Merit Pencapaian", perkara: "Johan Hafazan Al-Quran", merit: 20, status: "Disahkan", oleh: "Ustazah Aminah", evidens: null, sebab: "" },
+                { id: "R115", studentId: "S004", tarikh: "2026-12-03", bulan: "2026-12", kategori: "Penglibatan Aktiviti KAA", perkara: "Minggu Bahasa Arab", merit: 15, status: "Disahkan", oleh: "Murid", evidens: null, sebab: "" },
+                { id: "R116", studentId: "S004", tarikh: "2026-12-07", bulan: "2026-12", kategori: "Penglibatan Aktiviti KAA", perkara: "Forum Remaja Islam", merit: 15, status: "Disahkan", oleh: "Murid", evidens: null, sebab: "" },
+                { id: "R117", studentId: "S004", tarikh: "2026-12-10", bulan: "2026-12", kategori: "Merit Pencapaian", perkara: "Gred A Peperiksaan Bahasa Arab", merit: 20, status: "Disahkan", oleh: "Ustazah Aminah", evidens: null, sebab: "" },
+                { id: "R118", studentId: "S004", tarikh: "2026-12-12", bulan: "2026-12", kategori: "Kuiz Interaktif Bulanan", perkara: "Cabaran Qudwah: Ulang Kaji Qudwah (10/10)", merit: 10, status: "Disahkan", oleh: "Sistem", evidens: null, sebab: "" },
+                { id: "R119", studentId: "S005", tarikh: "2026-12-11", bulan: "2026-12", kategori: "Penglibatan Aktiviti KAA", perkara: "Majlis Maulidur Rasul Sekolah", merit: 15, status: "Disahkan", oleh: "Ustaz Razak", evidens: null, sebab: "" },
+                { id: "R120", studentId: "S005", tarikh: "2026-12-14", bulan: "2026-12", kategori: "Sahsiah Terpuji", perkara: "Menghormati guru", merit: 5, status: "Disahkan", oleh: "Ustaz Razak", evidens: null, sebab: "" },
+                { id: "R121", studentId: "S006", tarikh: "2026-12-05", bulan: "2026-12", kategori: "Merit Pencapaian", perkara: "Ketiga Pertandingan Khat", merit: 10, status: "Disahkan", oleh: "Ustazah Aminah", evidens: null, sebab: "" },
+                { id: "R122", studentId: "S006", tarikh: "2026-12-09", bulan: "2026-12", kategori: "Penglibatan Aktiviti KAA", perkara: "Kem Solat Sempurna", merit: 15, status: "Disahkan", oleh: "Murid", evidens: null, sebab: "" },
+                { id: "R123", studentId: "S006", tarikh: "2026-12-15", bulan: "2026-12", kategori: "Kuiz Interaktif Bulanan", perkara: "Cabaran Qudwah: Ulang Kaji Qudwah (10/10)", merit: 10, status: "Disahkan", oleh: "Sistem", evidens: null, sebab: "" }
+            ],
+            nominations: [
+                { id: "N01", nominatorId: "S001", targetId: "S002", bulan: "2026-12", amalan: "Membantu rakan dan menunjukkan akhlak mulia", status: "Disahkan" }
+            ]
+        };
+
+        let appData = JSON.parse(localStorage.getItem('equdwah_data_v1')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+        // Pastikan struktur data kuiz bulanan sentiasa wujud walaupun data lama ada dalam localStorage
+        if (!appData.monthlyQuizzes) {
+            appData.monthlyQuizzes = generateDefaultMonthlyQuizzes();
+            appData.activeQuizMonth = appData.activeQuizMonth || "Disember";
+            appData.quizResults = appData.quizResults || [];
+        }
+        // Pastikan tetapan tandatangan Pengetua & senarai pengesahan sijil sentiasa wujud
+        if (!appData.principalSettings) {
+            appData.principalSettings = {
+                nama: "Pn. Hjh. Zalehasemah binti Ahmad (A.S.K)",
+                jawatan: "Pengetua, SMK Desa Cempaka",
+                signatureDataUrl: ""
+            };
+        }
+        if (!appData.certifiedBadges) {
+            appData.certifiedBadges = {};
+        }
+        let currentRole = 'guru';
+        let currentPage = 'dashboard';
+        let selectedTeacherQuizMonth = appData.activeQuizMonth || "Disember";
+
+        function saveData() {
+            localStorage.setItem('equdwah_data_v1', JSON.stringify(appData));
+        }
+
+        function resetDemoData() {
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            selectedTeacherQuizMonth = appData.activeQuizMonth || "Disember";
+            saveData();
+            showToast("Data demo telah ditetapkan semula.", "success");
+            renderView(currentPage);
+        }
+
+        // ============================================================
+        // 2. FUNGSI PEMBANTU (HELPER)
+        // ============================================================
+        function getStudentTotalMerit(studentId) {
+            return appData.records
+                .filter(r => r.studentId === studentId && r.status === 'Disahkan')
+                .reduce((sum, r) => sum + Number(r.merit), 0);
+        }
+
+        function getBadgeForMerit(merit) {
+            for (const b of TAHAP_LENCANA) {
+                if (merit >= b.min && merit <= b.max) return b;
+            }
+            return null;
+        }
+
+        function getAllEarnedBadges(merit) {
+            return TAHAP_LENCANA.filter(b => merit >= b.min);
+        }
+
+        function getStudentById(id) {
+            return appData.students.find(s => s.id === id) || { nama: "Tidak diketahui", kelas: "-" };
+        }
+
+        function showToast(msg, type = "success") {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: "bg-emerald-800 text-white border-emerald-600",
+                error: "bg-red-700 text-white border-red-500",
+                info: "bg-amber-600 text-white border-amber-500"
+            };
+            const el = document.createElement('div');
+            el.className = `${colors[type] || colors.success} px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center space-x-2 fade-in`;
+            el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check'}"></i><span>${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => { el.remove(); }, 3800);
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            const ov = document.getElementById('sidebar-overlay');
+            sb.classList.toggle('-translate-x-full');
+            ov.classList.toggle('hidden');
+        }
+
+        // ============================================================
+        // 3. NAVIGASI & PENUKAR PERANAN
+        // ============================================================
+        const MENU_GURU = [
+            { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
+            { id: 'rekod', label: 'Rekod Merit', icon: 'fa-plus-circle' },
+            { id: 'pengesahan', label: 'Pengesahan', icon: 'fa-clipboard-check', badge: true },
+            { id: 'lencana', label: 'Lencana Qudwah', icon: 'fa-award' },
+            { id: 'kuiz', label: 'Kuiz Interaktif', icon: 'fa-gamepad' },
+            { id: 'laporan', label: 'Senarai Murid & Laporan', icon: 'fa-file-lines' }
+        ];
+
+        const MENU_PENGETUA = [
+            { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
+            { id: 'tandatangan', label: 'Pengesahan & Tandatangan Sijil', icon: 'fa-signature' },
+            { id: 'lencana', label: 'Lencana Qudwah', icon: 'fa-award' },
+            { id: 'laporan', label: 'Senarai Murid & Laporan', icon: 'fa-file-lines' }
+        ];
+
+        const MENU_MURID = [
+            { id: 'kad', label: 'Kad Digital Murid', icon: 'fa-id-card' },
+            { id: 'lencana', label: 'Lencana Qudwah', icon: 'fa-award' },
+            { id: 'kuiz', label: 'Kuiz Interaktif', icon: 'fa-gamepad' }
+        ];
+
+        function switchRole(role) {
+            currentRole = role;
+            const roleLabels = { guru: 'Guru', pengetua: 'Pengetua', murid: 'Murid' };
+            const roleNames = {
+                guru: 'Guru / Penyelaras KAA',
+                pengetua: 'Pentadbir / Pengetua',
+                murid: 'Murid / Ibu Bapa (Aiman Hakim)'
+            };
+            document.getElementById('mobile-role-badge').textContent = roleLabels[role] || 'Guru';
+            currentPage = role === 'murid' ? 'kad' : role === 'pengetua' ? 'tandatangan' : 'dashboard';
+            renderNavMenu();
+            renderView(currentPage);
+            showToast(`Paparan ditukar kepada ${roleNames[role]}`, 'info');
+        }
+
+        function renderNavMenu() {
+            const menu = currentRole === 'guru' ? MENU_GURU : currentRole === 'pengetua' ? MENU_PENGETUA : MENU_MURID;
+            const pendingCount = appData.records.filter(r => r.status === 'Menunggu Pengesahan').length;
+            const nav = document.getElementById('nav-menu');
+            nav.innerHTML = menu.map(item => `
+                <button onclick="navigateTo('${item.id}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition ${currentPage === item.id ? 'bg-amber-500 text-white font-semibold shadow' : 'text-emerald-100 hover:bg-emerald-800/80'}">
+                    <span class="flex items-center space-x-3">
+                        <i class="fa-solid ${item.icon} w-4 text-center"></i>
+                        <span>${item.label}</span>
+                    </span>
+                    ${item.badge && pendingCount > 0 ? `<span class="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">${pendingCount}</span>` : ''}
+                </button>
+            `).join('');
+        }
+
+        function navigateTo(page) {
+            currentPage = page;
+            renderNavMenu();
+            renderView(page);
+            if (window.innerWidth < 1024) toggleSidebar();
+        }
+
+        function renderView(page) {
+            const container = document.getElementById('view-container');
+            container.innerHTML = '';
+            container.classList.remove('fade-in');
+            void container.offsetWidth;
+            container.classList.add('fade-in');
+
+            if (page === 'dashboard') renderDashboard(container);
+            else if (page === 'rekod') renderRekodMerit(container);
+            else if (page === 'pengesahan') renderPengesahan(container);
+            else if (page === 'tandatangan') renderTandatanganSijil(container);
+            else if (page === 'lencana') renderLencana(container);
+            else if (page === 'kuiz') renderKuiz(container);
+            else if (page === 'laporan') renderLaporan(container);
+            else if (page === 'kad') renderKadMurid(container);
+        }
+
+        // ============================================================
+        // 4. PAPARAN: DASHBOARD (GURU)
+        // ============================================================
+        function renderDashboard(el) {
+            const totalStudents = appData.students.length;
+            const pendingCount = appData.records.filter(r => r.status === 'Menunggu Pengesahan').length;
+            const merits = appData.students.map(s => getStudentTotalMerit(s.id));
+            const avgMerit = totalStudents ? Math.round(merits.reduce((a, b) => a + b, 0) / totalStudents) : 0;
+
+            const badgeCounts = { qudwah: 0, mutafawwiq: 0, mujtahid: 0, mubtadi: 0, tiada: 0 };
+            merits.forEach(m => {
+                const b = getBadgeForMerit(m);
+                if (b) badgeCounts[b.id]++;
+                else badgeCounts.tiada++;
+            });
+
+            el.innerHTML = `
+                <!-- Banner Muka Hadapan dengan Logo & Info Sekolah -->
+                <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-3xl p-6 text-white shadow-lg mb-6 flex flex-col md:flex-row items-center gap-6 relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-40 h-40 bg-amber-500/15 rounded-full blur-2xl"></div>
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 bg-white rounded-2xl p-2 shadow-xl shrink-0 flex items-center justify-center relative z-10">
+                        <img src="OIP (1).jpg" alt="Logo SMK Desa Cempaka" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/150x150/065f46/fbbf24?text=LOGO+SMKDC';">
+                    </div>
+                    <div class="text-center md:text-left relative z-10 flex-1">
+                        <span class="inline-block bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-semibold px-3 py-0.5 rounded-full mb-2">
+                            SMK Desa Cempaka • Kelas Aliran Agama (KAA)
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">e-QUDWAH: Dashboard Utama</h2>
+                        <p class="text-sm text-emerald-100 mt-1">Platform pengiktirafan, pemantauan dan pembangunan sahsiah murid KAA.</p>
+                    </div>
+                </div>
+
+                <!-- Kad Kepimpinan: Pengetua & Penyelaras -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center space-x-4">
+                        <div class="w-20 h-24 rounded-xl overflow-hidden border-2 border-emerald-700/20 shadow-sm shrink-0 bg-slate-100">
+                            <img src="photo_6143143448219948261_x.jpg" alt="Pn. Hjh. Zalehasemah binti Ahmad" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/120x150/065f46/ffffff?text=Pengetua';">
+                        </div>
+                        <div>
+                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full mb-1">Penaung / Pengetua</span>
+                            <h3 class="font-bold text-slate-800 text-sm sm:text-base leading-snug">Pn. Hjh. Zalehasemah binti Ahmad (A.S.K)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Pengetua, SMK Desa Cempaka</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center space-x-4">
+                        <div class="w-20 h-24 rounded-xl overflow-hidden border-2 border-amber-500/30 shadow-sm shrink-0 bg-slate-100">
+                            <img src="photo_6143143448219948260_y.jpg" alt="Pn. Nor Hashimah binti Idrus" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/120x150/d97706/ffffff?text=Penyelaras';">
+                        </div>
+                        <div>
+                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full mb-1">Pengurusan / Pentadbir KAA</span>
+                            <h3 class="font-bold text-slate-800 text-sm sm:text-base leading-snug">Pn. Nor Hashimah binti Idrus</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">SMK Desa Cempaka</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kad Statistik -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl"><i class="fa-solid fa-users"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Jumlah Murid KAA</p>
+                            <p class="text-2xl font-bold text-slate-800">${totalStudents}</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center space-x-4 cursor-pointer hover:border-amber-400 transition" onclick="navigateTo('pengesahan')">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Menunggu Pengesahan</p>
+                            <p class="text-2xl font-bold text-amber-700">${pendingCount}</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl"><i class="fa-solid fa-chart-line"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Purata Merit Murid</p>
+                            <p class="text-2xl font-bold text-slate-800">${avgMerit}</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl"><i class="fa-solid fa-crown"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Penerima Al-Qudwah (100+)</p>
+                            <p class="text-2xl font-bold text-purple-700">${badgeCounts.qudwah}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Taburan Lencana & Aktiviti Terkini -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-800 mb-4 flex items-center"><i class="fa-solid fa-chart-bar text-emerald-700 mr-2"></i>Taburan Tahap Lencana Qudwah</h3>
+                        <div class="space-y-4">
+                            ${TAHAP_LENCANA.map(b => {
+                                const count = badgeCounts[b.id];
+                                const pct = totalStudents ? Math.round((count / totalStudents) * 100) : 0;
+                                return `
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium text-slate-700">${b.nama} <span class="font-arabic text-base ml-1 text-emerald-800">(${b.arab})</span> <span class="text-xs text-slate-400">${b.min}${b.max > 500 ? '+' : '-' + b.max} merit</span></span>
+                                            <span class="font-bold text-slate-800">${count} murid (${pct}%)</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                                            <div class="h-3 rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${b.hex};"></div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-slate-800"><i class="fa-solid fa-clock-rotate-left text-amber-600 mr-2"></i>Rekod Terkini</h3>
+                            <button onclick="navigateTo('pengesahan')" class="text-xs text-emerald-700 font-semibold hover:underline">Lihat Pengesahan →</button>
+                        </div>
+                        <div class="space-y-3">
+                            ${appData.records.slice().reverse().slice(0, 5).map(r => {
+                                const st = getStudentById(r.studentId);
+                                const stColor = r.status === 'Disahkan' ? 'bg-emerald-100 text-emerald-800' : r.status === 'Ditolak' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800';
+                                return `
+                                    <div class="flex items-start justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <div>
+                                            <p class="text-sm font-semibold text-slate-800">${st.nama} <span class="text-xs font-normal text-slate-500">(${st.kelas})</span></p>
+                                            <p class="text-xs text-slate-600 mt-0.5">${r.kategori}: ${r.perkara}</p>
+                                        </div>
+                                        <div class="text-right ml-2">
+                                            <span class="text-xs font-bold text-emerald-700">+${r.merit}</span>
+                                            <div class="mt-1"><span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${stColor}">${r.status}</span></div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // 5. PAPARAN: REKOD MERIT (GURU)
+        // ============================================================
+        function renderRekodMerit(el) {
+            const today = new Date().toISOString().split('T')[0];
+            el.innerHTML = `
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-emerald-900">Rekod Merit Murid</h2>
+                    <p class="text-sm text-slate-500 mt-1">Rekod Sahsiah Terpuji (+5), Penglibatan Aktiviti KAA (+15), atau Merit Pencapaian (5–20).</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 max-w-3xl">
+                    <form id="form-rekod-merit" onsubmit="submitGuruMerit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pilih Murid</label>
+                                <select id="rekod-student" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                    ${appData.students.map(s => `<option value="${s.id}">${s.nama} (${s.kelas})</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tarikh Rekod</label>
+                                <input type="date" id="rekod-tarikh" value="${today}" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kategori Merit</label>
+                            <select id="rekod-kategori" onchange="updateRekodFields()" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                <option value="Sahsiah Terpuji">Sahsiah Terpuji (+5 Merit) — Had 2x sebulan / 1x sehari</option>
+                                <option value="Penglibatan Aktiviti KAA">Penglibatan Aktiviti KAA (+15 Merit)</option>
+                                <option value="Merit Pencapaian">Merit Pencapaian (5 / 10 / 15 / 20 Merit)</option>
+                            </select>
+                        </div>
+
+                        <div id="dynamic-rekod-fields"></div>
+
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs text-emerald-800">
+                            <i class="fa-solid fa-circle-info mr-1"></i> Sistem menyemak secara automatik had kekerapan <b>Sahsiah Terpuji</b> (maksimum 2 kali sebulan dan 1 kali sehari bagi setiap murid).
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto bg-emerald-800 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow transition">
+                            <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan & Sahkan Merit
+                        </button>
+                    </form>
+                </div>
+            `;
+            updateRekodFields();
+        }
+
+        function updateRekodFields() {
+            const kat = document.getElementById('rekod-kategori').value;
+            const box = document.getElementById('dynamic-rekod-fields');
+            if (kat === 'Sahsiah Terpuji') {
+                box.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pilih Amalan Sahsiah Terpuji (11 Kriteria)</label>
+                        <select id="rekod-perkara" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                            ${AMALAN_SAHSIAH.map(a => `<option value="${a}">${a}</option>`).join('')}
+                        </select>
+                        <input type="hidden" id="rekod-nilai" value="5">
+                    </div>
+                `;
+            } else if (kat === 'Penglibatan Aktiviti KAA') {
+                box.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Aktiviti KAA / Program Kerohanian / Minggu Bahasa Arab</label>
+                        <input type="text" id="rekod-perkara" required placeholder="Contoh: Program Qiamullail Perdana" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                        <input type="hidden" id="rekod-nilai" value="15">
+                    </div>
+                `;
+            } else {
+                box.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tahap Pencapaian</label>
+                            <select id="rekod-nilai" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                <option value="20">Johan / Gred A Bahasa Arab (20 Merit)</option>
+                                <option value="15">Naib Johan (15 Merit)</option>
+                                <option value="10">Tempat Ketiga (10 Merit)</option>
+                                <option value="5">Keempat / Kelima (5 Merit)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Butiran Pencapaian</label>
+                            <input type="text" id="rekod-perkara" required placeholder="Contoh: Pertandingan Syarahan Agama" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function submitGuruMerit(e) {
+            e.preventDefault();
+            const studentId = document.getElementById('rekod-student').value;
+            const tarikh = document.getElementById('rekod-tarikh').value;
+            const bulan = tarikh.slice(0, 7);
+            const kategori = document.getElementById('rekod-kategori').value;
+            const perkara = document.getElementById('rekod-perkara').value.trim();
+            const merit = Number(document.getElementById('rekod-nilai').value);
+
+            // Semakan had Sahsiah Terpuji
+            if (kategori === 'Sahsiah Terpuji') {
+                const sameMonth = appData.records.filter(r => r.studentId === studentId && r.kategori === 'Sahsiah Terpuji' && r.bulan === bulan);
+                const sameDay = sameMonth.filter(r => r.tarikh === tarikh);
+                if (sameDay.length >= 1) {
+                    showToast("Ditolak: Had maksimum 1 kali sehari bagi Sahsiah Terpuji telah dicapai.", "error");
+                    return;
+                }
+                if (sameMonth.length >= 2) {
+                    showToast("Ditolak: Murid ini telah mencapai had maksimum 2 kali Sahsiah Terpuji bagi bulan ini.", "error");
+                    return;
+                }
+            }
+
+            // Semakan rekod berganda (aktiviti sama tarikh sama)
+            const dup = appData.records.find(r => r.studentId === studentId && r.tarikh === tarikh && r.perkara.toLowerCase() === perkara.toLowerCase());
+            if (dup) {
+                showToast("Amaran: Rekod yang sama pada tarikh ini telah wujud dalam sistem.", "error");
+                return;
+            }
+
+            appData.records.push({
+                id: "R" + Date.now(),
+                studentId, tarikh, bulan, kategori, perkara, merit,
+                status: "Disahkan", oleh: "Guru KAA", evidens: null, sebab: ""
+            });
+            saveData();
+            showToast(`Berjaya! +${merit} Merit telah direkod & disahkan.`);
+            renderNavMenu();
+            document.getElementById('form-rekod-merit').reset();
+            updateRekodFields();
+        }
+
+        // ============================================================
+        // 6. PAPARAN: PENGESAHAN (GURU)
+        // ============================================================
+        function renderPengesahan(el) {
+            const pending = appData.records.filter(r => r.status === 'Menunggu Pengesahan');
+            const history = appData.records.filter(r => r.status !== 'Menunggu Pengesahan').slice().reverse().slice(0, 8);
+
+            el.innerHTML = `
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-emerald-900">Pengesahan Rekod & Evidens</h2>
+                    <p class="text-sm text-slate-500 mt-1">Semak bukti gambar/sijil secara terus tanpa perlu memuat turun fail.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mb-6">
+                    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50/60">
+                        <h3 class="font-bold text-amber-900 text-sm"><i class="fa-solid fa-hourglass-half mr-2"></i>Senarai Menunggu Pengesahan (${pending.length})</h3>
+                    </div>
+                    ${pending.length === 0 ? `<div class="p-8 text-center text-slate-400 text-sm"><i class="fa-solid fa-check-double text-2xl mb-2 text-emerald-500 block"></i>Semua rekod telah disahkan.</div>` : `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+                                <tr>
+                                    <th class="px-4 py-3">Murid</th>
+                                    <th class="px-4 py-3">Tarikh</th>
+                                    <th class="px-4 py-3">Kategori & Perkara</th>
+                                    <th class="px-4 py-3 text-center">Merit</th>
+                                    <th class="px-4 py-3 text-center">Evidens</th>
+                                    <th class="px-4 py-3 text-right">Tindakan</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${pending.map(r => {
+                                    const st = getStudentById(r.studentId);
+                                    return `
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="px-4 py-3 font-medium">${st.nama}<div class="text-xs text-slate-400">${st.kelas}</div></td>
+                                            <td class="px-4 py-3 text-xs text-slate-600">${r.tarikh}</td>
+                                            <td class="px-4 py-3"><span class="text-xs font-semibold text-emerald-800">${r.kategori}</span><div class="text-xs text-slate-600">${r.perkara}</div></td>
+                                            <td class="px-4 py-3 text-center font-bold text-emerald-700">+${r.merit}</td>
+                                            <td class="px-4 py-3 text-center">
+                                                ${r.evidens ? `<button onclick="previewEvidence('${r.id}')" class="text-xs bg-blue-50 text-blue-700 hover:bg-blue-100 px-3 py-1.5 rounded-lg font-medium"><i class="fa-regular fa-eye mr-1"></i>Lihat</button>` : `<span class="text-xs text-slate-400">Tiada</span>`}
+                                            </td>
+                                            <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+                                                <button onclick="approveRecord('${r.id}')" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg font-medium"><i class="fa-solid fa-check mr-1"></i>Sahkan</button>
+                                                <button onclick="openRejectModal('${r.id}')" class="bg-red-600 hover:bg-red-500 text-white text-xs px-3 py-1.5 rounded-lg font-medium"><i class="fa-solid fa-xmark mr-1"></i>Tolak</button>
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>`}
+                </div>
+
+                <!-- Sejarah Pengesahan Terkini -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50">
+                        <h3 class="font-bold text-slate-700 text-sm">Pencalonan Sahabat Qudwah (Paparan Guru Sahaja — Rahsia)</h3>
+                    </div>
+                    <div class="p-4 space-y-2">
+                        ${appData.nominations.map(n => `
+                            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl text-xs border border-slate-100">
+                                <div>
+                                    <span class="font-semibold text-emerald-800">${getStudentById(n.targetId).nama}</span> dicalonkan oleh <span class="italic text-slate-500">${getStudentById(n.nominatorId).nama}</span>
+                                    <p class="text-slate-600 mt-0.5">Amalan: ${n.amalan}</p>
+                                </div>
+                                <span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-medium">${n.status}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function previewEvidence(id) {
+            const r = appData.records.find(x => x.id === id);
+            if (!r) return;
+            const st = getStudentById(r.studentId);
+            document.getElementById('evidence-modal-body').innerHTML = `
+                <div class="mb-3 text-sm">
+                    <p><b>Murid:</b> ${st.nama} (${st.kelas})</p>
+                    <p><b>Aktiviti/Pencapaian:</b> ${r.perkara} (+${r.merit} Merit)</p>
+                </div>
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center min-h-[250px]">
+                    <img src="${r.evidens}" alt="Evidens" class="max-w-full max-h-[420px] object-contain" onerror="this.src='https://placehold.co/600x400/e2e8f0/475569?text=Fail+Evidens+Dimuat+Naik'">
+                </div>
+            `;
+            document.getElementById('evidence-modal-footer').innerHTML = r.status === 'Menunggu Pengesahan' ? `
+                <button onclick="closeModal('evidence-modal'); openRejectModal('${r.id}')" class="px-4 py-2 text-xs rounded-lg bg-red-600 text-white font-medium">Tolak</button>
+                <button onclick="closeModal('evidence-modal'); approveRecord('${r.id}')" class="px-4 py-2 text-xs rounded-lg bg-emerald-700 text-white font-medium">Sahkan Merit</button>
+            ` : `<button onclick="closeModal('evidence-modal')" class="px-4 py-2 text-xs rounded-lg border border-slate-300">Tutup</button>`;
+            openModal('evidence-modal');
+        }
+
+        function approveRecord(id) {
+            const r = appData.records.find(x => x.id === id);
+            if (r) {
+                r.status = 'Disahkan';
+                saveData();
+                showToast("Rekod telah disahkan & merit ditambah.");
+                renderNavMenu();
+                renderPengesahan(document.getElementById('view-container'));
+            }
+        }
+
+        function openRejectModal(id) {
+            document.getElementById('reject-record-id').value = id;
+            document.getElementById('reject-reason').value = '';
+            openModal('reject-modal');
+        }
+
+        function confirmReject() {
+            const id = document.getElementById('reject-record-id').value;
+            const reason = document.getElementById('reject-reason').value.trim() || "Bukti tidak lengkap.";
+            const r = appData.records.find(x => x.id === id);
+            if (r) {
+                r.status = 'Ditolak';
+                r.sebab = reason;
+                saveData();
+                closeModal('reject-modal');
+                showToast("Rekod telah ditolak.", "info");
+                renderNavMenu();
+                renderPengesahan(document.getElementById('view-container'));
+            }
+        }
+
+        // ============================================================
+        // 7. PAPARAN: KAD DIGITAL MURID (MURID / IBU BAPA)
+        // ============================================================
+        function renderKadMurid(el) {
+            const s = getStudentById(appData.currentUserStudentId);
+            const myRecords = appData.records.filter(r => r.studentId === s.id);
+            const confirmed = myRecords.filter(r => r.status === 'Disahkan');
+            const totalMerit = confirmed.reduce((sum, r) => sum + Number(r.merit), 0);
+            const earnedBadges = getAllEarnedBadges(totalMerit);
+            const currentBadge = getBadgeForMerit(totalMerit);
+
+            const breakdown = {
+                "Sahsiah Terpuji": confirmed.filter(r => r.kategori === 'Sahsiah Terpuji').reduce((a, b) => a + b.merit, 0),
+                "Penglibatan Aktiviti KAA": confirmed.filter(r => r.kategori === 'Penglibatan Aktiviti KAA').reduce((a, b) => a + b.merit, 0),
+                "Merit Pencapaian": confirmed.filter(r => r.kategori === 'Merit Pencapaian').reduce((a, b) => a + b.merit, 0),
+                "Kuiz Interaktif Bulanan": confirmed.filter(r => r.kategori === 'Kuiz Interaktif Bulanan').reduce((a, b) => a + b.merit, 0)
+            };
+
+            const myNomCount = appData.nominations.filter(n => n.nominatorId === s.id && n.bulan === '2026-12').length;
+
+            el.innerHTML = `
+                <!-- Kad Pelajar Utama -->
+                <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-6 relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-44 h-44 bg-amber-500/20 rounded-full blur-2xl"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl font-bold text-amber-300">
+                                ${s.nama.charAt(0)}
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Kad Digital Peribadi e-QUDWAH</p>
+                                <h2 class="text-xl sm:text-2xl font-bold mt-0.5">${s.nama}</h2>
+                                <p class="text-sm text-emerald-200">${s.kelas} • No. IC: ${s.ic}</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-6 py-3 text-center">
+                            <p class="text-xs text-emerald-200">Jumlah Merit Disahkan</p>
+                            <p class="text-4xl font-extrabold text-amber-400">${totalMerit}</p>
+                            <p class="text-xs font-medium mt-0.5">${currentBadge ? `${currentBadge.nama} (${currentBadge.arab})` : 'Belum Berpangkat'}</p>
+                        </div>
+                    </div>
+
+                    <!-- Pecahan Kategori -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 relative z-10">
+                        ${Object.entries(breakdown).map(([k, v]) => `
+                            <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                                <p class="text-[10px] text-emerald-200">${k}</p>
+                                <p class="text-lg font-bold mt-0.5">+${v}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Lencana Diperoleh & Muat Turun Sijil -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-6">
+                    <h3 class="font-bold text-slate-800 mb-4"><i class="fa-solid fa-award text-amber-600 mr-2"></i>Lencana & Sijil Digital Saya</h3>
+                    ${earnedBadges.length === 0 ? `<p class="text-sm text-slate-500">Kumpul sekurang-kurangnya 20 merit untuk membuka lencana pertama (Al-Mubtadi').</p>` : `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            ${earnedBadges.map(b => `
+                                <div class="border ${b.warna} rounded-2xl p-4 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-2">
+                                            <i class="fa-solid ${b.ikon} text-xl"></i>
+                                            <span class="font-arabic text-xl font-bold">${b.arab}</span>
+                                        </div>
+                                        <h4 class="font-bold text-sm">${b.nama}</h4>
+                                        <p class="text-[11px] opacity-80 mt-1">${b.min}+ Merit</p>
+                                    </div>
+                                    <button onclick="openCertModal('${s.id}', '${b.id}')" class="mt-3 w-full bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 text-xs font-semibold py-2 rounded-xl shadow-sm transition">
+                                        <i class="fa-solid fa-download mr-1"></i> Muat Turun Sijil
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `}
+                </div>
+
+                <!-- Borang Muat Naik Evidens & Sahabat Qudwah -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-cloud-arrow-up text-emerald-700 mr-2"></i>Muat Naik Evidens Aktiviti KAA</h3>
+                        <p class="text-xs text-slate-500 mb-4">Hantar penyertaan aktiviti KAA / program kerohanian beserta bukti gambar atau sijil.</p>
+                        <form onsubmit="submitStudentEvidence(event)" class="space-y-3">
+                            <input type="text" id="ev-nama" required placeholder="Nama Aktiviti / Program" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                            <input type="date" id="ev-tarikh" value="${new Date().toISOString().split('T')[0]}" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                            <div>
+                                <label class="block text-xs text-slate-600 mb-1">Pilih Fail Gambar / Sijil (JPG, PNG, PDF)</label>
+                                <input type="file" id="ev-file" accept="image/*,.pdf" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                            </div>
+                            <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-semibold py-2.5 rounded-xl transition">Hantar untuk Pengesahan</button>
+                        </form>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-user-secret text-amber-600 mr-2"></i>Pencalonan Sahabat Qudwah (Rahsia)</h3>
+                        <p class="text-xs text-slate-500 mb-4">Identiti anda <b>dirahsiakan</b> daripada murid lain & ibu bapa. Baki bulan ini: <b>${2 - myNomCount}/2</b>.</p>
+                        <form onsubmit="submitSahabatQudwah(event)" class="space-y-3">
+                            <select id="sq-target" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                                ${appData.students.filter(x => x.id !== s.id).map(x => `<option value="${x.id}">${x.nama} (${x.kelas})</option>`).join('')}
+                            </select>
+                            <select id="sq-amalan" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                                ${AMALAN_SAHSIAH.map(a => `<option value="${a}">${a}</option>`).join('')}
+                            </select>
+                            <button type="submit" ${myNomCount >= 2 ? 'disabled' : ''} class="w-full bg-amber-600 hover:bg-amber-500 disabled:bg-slate-300 text-white text-sm font-semibold py-2.5 rounded-xl transition">
+                                ${myNomCount >= 2 ? 'Had 2 Pencalonan Bulan Ini Dicapai' : 'Hantar Pencalonan Rahsia'}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Sejarah Rekod Peribadi -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-100 bg-slate-50 font-bold text-sm text-slate-700">Sejarah Rekod Merit Saya</div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-xs text-slate-500 uppercase border-b">
+                                <tr>
+                                    <th class="px-4 py-3">Tarikh</th>
+                                    <th class="px-4 py-3">Kategori & Perkara</th>
+                                    <th class="px-4 py-3 text-center">Merit</th>
+                                    <th class="px-4 py-3 text-right">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${myRecords.slice().reverse().map(r => {
+                                    const cls = r.status === 'Disahkan' ? 'bg-emerald-100 text-emerald-800' : r.status === 'Ditolak' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800';
+                                    return `
+                                        <tr>
+                                            <td class="px-4 py-3 text-xs text-slate-500">${r.tarikh}</td>
+                                            <td class="px-4 py-3"><b>${r.kategori}</b><div class="text-xs text-slate-600">${r.perkara}</div>${r.sebab ? `<div class="text-[11px] text-red-600 mt-0.5">Sebab ditolak: ${r.sebab}</div>` : ''}</td>
+                                            <td class="px-4 py-3 text-center font-bold text-emerald-700">+${r.merit}</td>
+                                            <td class="px-4 py-3 text-right"><span class="text-[11px] px-2.5 py-1 rounded-full font-medium ${cls}">${r.status}</span></td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitStudentEvidence(e) {
+            e.preventDefault();
+            const nama = document.getElementById('ev-nama').value.trim();
+            const tarikh = document.getElementById('ev-tarikh').value;
+            const fileInput = document.getElementById('ev-file');
+            const sId = appData.currentUserStudentId;
+
+            // Semak rekod berganda
+            if (appData.records.some(r => r.studentId === sId && r.tarikh === tarikh && r.perkara.toLowerCase() === nama.toLowerCase())) {
+                showToast("Rekod aktiviti yang sama pada tarikh ini telah dihantar.", "error");
+                return;
+            }
+
+            const mockUrl = fileInput.files.length > 0
+                ? `https://placehold.co/600x400/065f46/ffffff?text=${encodeURIComponent(fileInput.files[0].name)}`
+                : `https://placehold.co/600x400/065f46/ffffff?text=Evidens+${encodeURIComponent(nama)}`;
+
+            appData.records.push({
+                id: "R" + Date.now(),
+                studentId: sId, tarikh, bulan: tarikh.slice(0, 7),
+                kategori: "Penglibatan Aktiviti KAA", perkara: nama, merit: 15,
+                status: "Menunggu Pengesahan", oleh: "Murid", evidens: mockUrl, sebab: ""
+            });
+            saveData();
+            showToast("Evidens berjaya dihantar! Menunggu pengesahan guru.");
+            renderKadMurid(document.getElementById('view-container'));
+        }
+
+        function submitSahabatQudwah(e) {
+            e.preventDefault();
+            const targetId = document.getElementById('sq-target').value;
+            const amalan = document.getElementById('sq-amalan').value;
+            const sId = appData.currentUserStudentId;
+
+            const existing = appData.nominations.filter(n => n.nominatorId === sId && n.bulan === '2026-12');
+            if (existing.length >= 2) {
+                showToast("Anda telah mencapai had maksimum 2 pencalonan bulan ini.", "error");
+                return;
+            }
+            if (existing.some(n => n.targetId === targetId)) {
+                showToast("Anda tidak boleh mencalonkan rakan yang sama berulang kali dalam bulan ini.", "error");
+                return;
+            }
+
+            appData.nominations.push({
+                id: "N" + Date.now(), nominatorId: sId, targetId, bulan: "2026-12", amalan, status: "Menunggu Semakan"
+            });
+            saveData();
+            showToast("Pencalonan Sahabat Qudwah dihantar secara rahsia.");
+            renderKadMurid(document.getElementById('view-container'));
+        }
+
+        function openCertModal(studentId, badgeId) {
+            const s = getStudentById(studentId);
+            const b = TAHAP_LENCANA.find(x => x.id === badgeId);
+            const certKey = `${studentId}_${badgeId}`;
+            const certInfo = appData.certifiedBadges && appData.certifiedBadges[certKey];
+            const isCertified = !!(certInfo && certInfo.disahkan);
+            const ps = appData.principalSettings || { nama: "Pn. Hjh. Zalehasemah binti Ahmad (A.S.K)", jawatan: "Pengetua, SMK Desa Cempaka", signatureDataUrl: "" };
+
+            document.getElementById('cert-modal-body').innerHTML = `
+                <div class="border-8 border-double border-emerald-800 p-8 sm:p-10 text-center bg-gradient-to-b from-amber-50/40 via-white to-emerald-50/40 rounded-xl relative">
+                    ${isCertified ? `
+                        <div class="absolute top-4 right-4 bg-emerald-800 text-amber-300 border-2 border-amber-400 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider shadow">
+                            <i class="fa-solid fa-circle-check mr-1"></i> Disahkan Rasmi
+                        </div>
+                    ` : `
+                        <div class="absolute top-4 right-4 bg-amber-100 text-amber-800 border border-amber-300 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-clock mr-1"></i> Menunggu Tandatangan Pengetua
+                        </div>
+                    `}
+                    <p class="font-arabic text-3xl text-emerald-800 font-bold mb-1">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+                    <p class="text-xs uppercase tracking-[0.25em] text-amber-700 font-bold mt-2">Sijil Penghargaan e-QUDWAH</p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-1">SMK DESA CEMPAKA</h2>
+                    <p class="text-xs text-slate-500">Kelas Aliran Agama (KAA)</p>
+
+                    <div class="my-6">
+                        <p class="text-sm text-slate-600">Dengan ini diperakui bahawa</p>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 my-2 border-b-2 border-amber-500 inline-block px-6 pb-1">${s.nama}</h3>
+                        <p class="text-sm text-slate-600 mt-1">Tingkatan / Kelas: <b>${s.kelas}</b></p>
+                    </div>
+
+                    <p class="text-sm text-slate-600">telah berjaya dianugerahkan Lencana Digital Tahap</p>
+                    <div class="my-3">
+                        <span class="font-arabic text-3xl font-bold block" style="color:${b.hex}">${b.arab}</span>
+                        <span class="text-xl font-extrabold tracking-wide" style="color:${b.hex}">${b.nama.toUpperCase()}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 max-w-md mx-auto">${b.desc}</p>
+
+                    <div class="mt-8 flex justify-between items-end text-xs text-slate-600 px-4">
+                        <div class="text-left">
+                            <p class="font-bold text-slate-800">Tarikh Pengesahan:</p>
+                            <p>${isCertified && certInfo.tarikh ? certInfo.tarikh : new Date().toLocaleDateString('ms-MY')}</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-44 h-14 mx-auto flex items-end justify-center mb-1">
+                                ${isCertified && ps.signatureDataUrl ? `<img src="${ps.signatureDataUrl}" alt="Tandatangan Pengetua" class="max-h-14 object-contain">` : `<span class="text-[10px] italic text-slate-400">(Tandatangan Digital)</span>`}
+                            </div>
+                            <div class="w-44 border-b border-slate-500 mx-auto mb-1"></div>
+                            <p class="font-bold text-slate-800">${ps.nama}</p>
+                            <p>${ps.jawatan}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            openModal('cert-modal');
+        }
+
+        // ============================================================
+        // 7B. PAPARAN: PENGESAHAN & TANDATANGAN SIJIL (PENGETUA)
+        // ============================================================
+        function renderTandatanganSijil(el) {
+            const ps = appData.principalSettings;
+            const eligibleList = [];
+            appData.students.forEach(s => {
+                const m = getStudentTotalMerit(s.id);
+                const badges = getAllEarnedBadges(m);
+                badges.forEach(b => {
+                    const key = `${s.id}_${b.id}`;
+                    const cert = appData.certifiedBadges[key];
+                    eligibleList.push({
+                        key,
+                        student: s,
+                        badge: b,
+                        merit: m,
+                        disahkan: !!(cert && cert.disahkan),
+                        tarikh: cert ? cert.tarikh : '-'
+                    });
+                });
+            });
+
+            el.innerHTML = `
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-emerald-900">Pengesahan & Tandatangan Sijil (Pengetua)</h2>
+                    <p class="text-sm text-slate-500 mt-1">Lukis tandatangan digital, kemaskini butiran rasmi Pengetua, dan sahkan sijil lencana murid secara individu atau pukal.</p>
+                </div>
+
+                <!-- Tetapan Tandatangan Digital Pengetua -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-6">
+                    <h3 class="font-bold text-slate-800 mb-4"><i class="fa-solid fa-signature text-emerald-700 mr-2"></i>Tetapan Tandatangan Digital Rasmi</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pengetua</label>
+                                <input type="text" id="principal-name" value="${ps.nama.replace(/"/g, '&quot;')}" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Jawatan</label>
+                                <input type="text" id="principal-title" value="${ps.jawatan.replace(/"/g, '&quot;')}" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                            </div>
+                            <div class="pt-1">
+                                <p class="text-xs text-slate-500 mb-1">Pratonton Tandatangan Tersimpan:</p>
+                                <div class="h-16 border border-dashed border-slate-300 rounded-xl bg-slate-50 flex items-center justify-center px-3">
+                                    ${ps.signatureDataUrl ? `<img src="${ps.signatureDataUrl}" alt="Tandatangan tersimpan" class="max-h-14 object-contain">` : `<span class="text-xs text-slate-400 italic">Belum ada tandatangan disimpan</span>`}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Lukis Tandatangan (Tetikus / Sentuhan)</label>
+                            <div class="border-2 border-slate-300 rounded-xl bg-white overflow-hidden">
+                                <canvas id="sig-canvas" class="w-full h-36 block cursor-crosshair touch-none"></canvas>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <button type="button" onclick="clearSigCanvas()" class="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700">
+                                    <i class="fa-solid fa-eraser mr-1"></i>Padam
+                                </button>
+                                <button type="button" onclick="savePrincipalSignature()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white shadow">
+                                    <i class="fa-solid fa-floppy-disk mr-1"></i>Simpan Tetapan & Tandatangan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Senarai Pengesahan Sijil Lencana Murid -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-certificate text-amber-600 mr-2"></i>Senarai Sijil Lencana Murid (${eligibleList.length})</h3>
+                            <p class="text-[11px] text-slate-500">Sijil yang disahkan akan memaparkan tandatangan rasmi dan cop pengesahan.</p>
+                        </div>
+                        <button onclick="certifyAllBadges()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow transition">
+                            <i class="fa-solid fa-check-double mr-1.5"></i>Sahkan Semua Secara Pukal
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b">
+                                <tr>
+                                    <th class="px-4 py-3">Murid</th>
+                                    <th class="px-4 py-3">Lencana</th>
+                                    <th class="px-4 py-3 text-center">Status</th>
+                                    <th class="px-4 py-3 text-center">Tarikh Sah</th>
+                                    <th class="px-4 py-3 text-right">Tindakan</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${eligibleList.map(item => `
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="px-4 py-3 font-medium text-slate-800">${item.student.nama}<div class="text-xs text-slate-400">${item.student.kelas}</div></td>
+                                        <td class="px-4 py-3"><span class="text-xs px-2.5 py-1 rounded-full border font-semibold ${item.badge.warna}">${item.badge.nama} (${item.badge.arab})</span></td>
+                                        <td class="px-4 py-3 text-center">
+                                            ${item.disahkan ? `<span class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-semibold">Disahkan</span>` : `<span class="text-[11px] bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-medium">Belum Disahkan</span>`}
+                                        </td>
+                                        <td class="px-4 py-3 text-center text-xs text-slate-500">${item.tarikh}</td>
+                                        <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+                                            <button onclick="openCertModal('${item.student.id}', '${item.badge.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-3 py-1.5 rounded-lg font-medium">
+                                                <i class="fa-regular fa-eye mr-1"></i>Sijil
+                                            </button>
+                                            ${item.disahkan ? `
+                                                <button onclick="toggleCertifyBadge('${item.key}', false)" class="bg-red-50 hover:bg-red-100 text-red-700 text-xs px-3 py-1.5 rounded-lg font-medium">Batal Sah</button>
+                                            ` : `
+                                                <button onclick="toggleCertifyBadge('${item.key}', true)" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg font-medium">
+                                                    <i class="fa-solid fa-stamp mr-1"></i>Sahkan & Tandatangan
+                                                </button>
+                                            `}
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            initSigCanvas();
+        }
+
+        let sigCanvasCtx = null;
+        let isDrawingSig = false;
+        let hasDrawnSig = false;
+
+        function initSigCanvas() {
+            const canvas = document.getElementById('sig-canvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width || 450;
+            canvas.height = rect.height || 144;
+            sigCanvasCtx = canvas.getContext('2d');
+            sigCanvasCtx.strokeStyle = '#064e3b';
+            sigCanvasCtx.lineWidth = 2.5;
+            sigCanvasCtx.lineCap = 'round';
+            sigCanvasCtx.lineJoin = 'round';
+            hasDrawnSig = false;
+
+            const getPos = (e) => {
+                const r = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - r.left, y: clientY - r.top };
+            };
+
+            const startDraw = (e) => {
+                isDrawingSig = true;
+                hasDrawnSig = true;
+                const pos = getPos(e);
+                sigCanvasCtx.beginPath();
+                sigCanvasCtx.moveTo(pos.x, pos.y);
+                e.preventDefault();
+            };
+
+            const moveDraw = (e) => {
+                if (!isDrawingSig) return;
+                const pos = getPos(e);
+                sigCanvasCtx.lineTo(pos.x, pos.y);
+                sigCanvasCtx.stroke();
+                e.preventDefault();
+            };
+
+            const endDraw = () => {
+                isDrawingSig = false;
+            };
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            canvas.addEventListener('touchend', endDraw);
+        }
+
+        function clearSigCanvas() {
+            const canvas = document.getElementById('sig-canvas');
+            if (canvas && sigCanvasCtx) {
+                sigCanvasCtx.clearRect(0, 0, canvas.width, canvas.height);
+                hasDrawnSig = false;
+            }
+        }
+
+        function savePrincipalSignature() {
+            const nama = document.getElementById('principal-name').value.trim();
+            const jawatan = document.getElementById('principal-title').value.trim();
+            const canvas = document.getElementById('sig-canvas');
+
+            appData.principalSettings.nama = nama || "Pn. Hjh. Zalehasemah binti Ahmad (A.S.K)";
+            appData.principalSettings.jawatan = jawatan || "Pengetua, SMK Desa Cempaka";
+            if (hasDrawnSig && canvas) {
+                appData.principalSettings.signatureDataUrl = canvas.toDataURL('image/png');
+            }
+            saveData();
+            showToast("Tetapan dan tandatangan digital Pengetua telah disimpan.");
+            renderTandatanganSijil(document.getElementById('view-container'));
+        }
+
+        function toggleCertifyBadge(key, status) {
+            if (status) {
+                appData.certifiedBadges[key] = { disahkan: true, tarikh: new Date().toLocaleDateString('ms-MY') };
+                showToast("Sijil telah disahkan dengan tandatangan digital Pengetua.");
+            } else {
+                delete appData.certifiedBadges[key];
+                showToast("Pengesahan sijil telah dibatalkan.", "info");
+            }
+            saveData();
+            renderTandatanganSijil(document.getElementById('view-container'));
+        }
+
+        function certifyAllBadges() {
+            const today = new Date().toLocaleDateString('ms-MY');
+            appData.students.forEach(s => {
+                const m = getStudentTotalMerit(s.id);
+                getAllEarnedBadges(m).forEach(b => {
+                    appData.certifiedBadges[`${s.id}_${b.id}`] = { disahkan: true, tarikh: today };
+                });
+            });
+            saveData();
+            showToast("Semua sijil lencana murid yang layak telah disahkan secara pukal.");
+            renderTandatanganSijil(document.getElementById('view-container'));
+        }
+
+        // ============================================================
+        // 8. PAPARAN: LENCANA QUDWAH (PRIVASI MERIT TERPELIHARA)
+        // ============================================================
+        function renderLencana(el) {
+            el.innerHTML = `
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-emerald-900">Senarai Penerima Lencana Qudwah</h2>
+                    <p class="text-sm text-slate-500 mt-1">Dipaparkan sebagai motivasi kepada semua murid KAA. <b>Jumlah merit tepat murid tidak dipaparkan</b> bagi menjaga privasi.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    ${TAHAP_LENCANA.map(b => {
+                        const recipients = appData.students.filter(s => {
+                            const m = getStudentTotalMerit(s.id);
+                            return m >= b.min && m <= b.max;
+                        });
+                        return `
+                            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                                <div class="p-5 border-b flex items-center justify-between ${b.warna}">
+                                    <div>
+                                        <span class="font-arabic text-2xl font-bold block leading-none">${b.arab}</span>
+                                        <h3 class="font-bold text-base mt-1">${b.nama} <span class="text-xs font-normal opacity-80">(${b.min}${b.max > 500 ? '+' : '–' + b.max} merit)</span></h3>
+                                    </div>
+                                    <div class="text-center bg-white/80 rounded-xl px-3.5 py-2">
+                                        <span class="block text-xl font-extrabold">${recipients.length}</span>
+                                        <span class="text-[10px] uppercase font-bold">Murid</span>
+                                    </div>
+                                </div>
+                                <div class="p-4">
+                                    ${recipients.length === 0 ? `<p class="text-xs text-slate-400 italic">Belum ada penerima buat masa ini.</p>` : `
+                                        <ul class="space-y-2">
+                                            ${recipients.map(r => `
+                                                <li class="flex items-center justify-between text-sm bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-100">
+                                                    <span class="font-medium text-slate-800"><i class="fa-solid ${b.ikon} mr-2" style="color:${b.hex}"></i>${r.nama}</span>
+                                                    <span class="text-xs text-slate-500 font-medium">${r.kelas}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    `}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // 9. PAPARAN: KUIZ INTERAKTIF (تَحَدِّي الْقُدْوَةِ)
+        // ============================================================
+        function renderKuiz(el) {
+            if (currentRole === 'guru') {
+                renderKuizGuru(el);
+            } else {
+                renderKuizMurid(el);
+            }
+        }
+
+        function renderKuizGuru(el) {
+            const bulanList = Object.keys(appData.monthlyQuizzes);
+            if (!appData.monthlyQuizzes[selectedTeacherQuizMonth]) {
+                selectedTeacherQuizMonth = bulanList[0];
+            }
+            const quiz = appData.monthlyQuizzes[selectedTeacherQuizMonth];
+            const isActiveMonth = appData.activeQuizMonth === selectedTeacherQuizMonth;
+            const results = (appData.quizResults || []).filter(r => r.bulan === selectedTeacherQuizMonth);
+
+            el.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-emerald-900">Pengurusan Kuiz Interaktif — <span class="font-arabic text-3xl text-amber-600">تَحَدِّي الْقُدْوَةِ</span></h2>
+                        <p class="text-sm text-slate-500 mt-1">Pilih bulan untuk menyunting subtopik dan soalan. Kuiz aktif semasa murid: <b class="text-emerald-800">${appData.activeQuizMonth}</b></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        ${isActiveMonth
+                            ? `<span class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold px-3.5 py-2 rounded-xl"><i class="fa-solid fa-circle-check mr-1.5"></i>Kuiz Aktif Bulan Ini</span>`
+                            : `<button onclick="setActiveQuizMonth('${selectedTeacherQuizMonth}')" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow transition"><i class="fa-solid fa-bolt mr-1.5"></i>Tetapkan sebagai Kuiz Aktif Bulan Ini</button>`
+                        }
+                    </div>
+                </div>
+
+                <!-- Pilihan Bulan & Subtopik -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 mb-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pilih Bulan Kuiz</label>
+                            <select onchange="changeTeacherQuizMonth(this.value)" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                ${bulanList.map(b => `<option value="${b}" ${b === selectedTeacherQuizMonth ? 'selected' : ''}>${b} ${b === appData.activeQuizMonth ? '(Aktif)' : ''}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Subtopik Bulan (${selectedTeacherQuizMonth})</label>
+                            <input type="text" id="quiz-edit-topik" value="${quiz.topik.replace(/"/g, '&quot;')}" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Senarai Soalan Boleh Sunting -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-5">
+                        <h3 class="font-bold text-slate-800"><i class="fa-solid fa-pen-to-square text-emerald-700 mr-2"></i>Senarai Soalan (${quiz.questions.length} soalan)</h3>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="addQuizQuestion()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                                <i class="fa-solid fa-plus mr-1"></i>Tambah Soalan
+                            </button>
+                            <button type="button" onclick="saveTeacherQuiz()" class="bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow transition">
+                                <i class="fa-solid fa-floppy-disk mr-1"></i>Simpan Perubahan Kuiz
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="teacher-quiz-questions" class="space-y-4">
+                        ${quiz.questions.map((sq, idx) => `
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 quiz-q-card" data-qidx="${idx}">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">Soalan ${idx + 1}</span>
+                                    <button type="button" onclick="deleteQuizQuestion(${idx})" class="text-xs text-red-600 hover:text-red-700 font-medium">
+                                        <i class="fa-regular fa-trash-can mr-1"></i>Padam
+                                    </button>
+                                </div>
+                                <input type="text" class="quiz-q-text w-full border border-slate-300 bg-white rounded-xl px-3 py-2 text-sm mb-3 focus:ring-2 focus:ring-emerald-600 focus:outline-none" value="${sq.q.replace(/"/g, '&quot;')}" placeholder="Tulis soalan di sini...">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    ${['A', 'B', 'C', 'D'].map((label, oIdx) => `
+                                        <div class="flex items-center space-x-2 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
+                                            <input type="radio" name="correct_${idx}" value="${oIdx}" ${sq.ans === oIdx ? 'checked' : ''} class="text-emerald-700 focus:ring-emerald-600" title="Tanda sebagai jawapan betul">
+                                            <span class="text-xs font-bold text-slate-500 w-4">${label}.</span>
+                                            <input type="text" class="quiz-q-opt flex-1 text-xs py-1 focus:outline-none" value="${(sq.opts[oIdx] || '').replace(/"/g, '&quot;')}" placeholder="Pilihan ${label}">
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="mt-5 flex justify-end">
+                        <button type="button" onclick="saveTeacherQuiz()" class="bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-semibold px-6 py-2.5 rounded-xl shadow transition">
+                            <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Perubahan Kuiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rekod Penyertaan & Skor Murid -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+                        <h3 class="font-bold text-sm text-slate-700"><i class="fa-solid fa-users-viewfinder text-amber-600 mr-2"></i>Rekod Penyertaan & Skor Murid (${selectedTeacherQuizMonth})</h3>
+                        <span class="text-xs text-slate-500">${results.length} rekod penyertaan</span>
+                    </div>
+                    ${results.length === 0 ? `<div class="p-6 text-center text-xs text-slate-400">Belum ada penyertaan murid direkodkan bagi bulan ${selectedTeacherQuizMonth}.</div>` : `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-xs text-slate-500 uppercase border-b bg-slate-50/50">
+                                <tr>
+                                    <th class="px-4 py-3">Nama Murid</th>
+                                    <th class="px-4 py-3 text-center">Cubaan</th>
+                                    <th class="px-4 py-3 text-center">Skor Terbaik</th>
+                                    <th class="px-4 py-3">Tarikh</th>
+                                    <th class="px-4 py-3 text-right">Status Merit</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${results.map(r => {
+                                    const st = getStudentById(r.studentId);
+                                    return `
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-slate-800">${st.nama} <span class="text-xs text-slate-400">(${st.kelas})</span></td>
+                                            <td class="px-4 py-3 text-center text-xs text-slate-600">${r.attempts}/2</td>
+                                            <td class="px-4 py-3 text-center font-bold text-emerald-800">${r.bestScore}/${quiz.questions.length}</td>
+                                            <td class="px-4 py-3 text-xs text-slate-500">${r.tarikh}</td>
+                                            <td class="px-4 py-3 text-right">
+                                                ${r.completed ? `<span class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-semibold">+10 Merit</span>` : `<span class="text-[11px] bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-medium">Belum Capai 100%</span>`}
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>`}
+                </div>
+            `;
+        }
+
+        function changeTeacherQuizMonth(month) {
+            selectedTeacherQuizMonth = month;
+            renderKuizGuru(document.getElementById('view-container'));
+        }
+
+        function setActiveQuizMonth(month) {
+            appData.activeQuizMonth = month;
+            saveData();
+            showToast(`Kuiz bulan ${month} ditetapkan sebagai Kuiz Aktif untuk murid.`, "success");
+            renderKuizGuru(document.getElementById('view-container'));
+        }
+
+        function collectTeacherQuizFromDOM() {
+            const topik = (document.getElementById('quiz-edit-topik')?.value || '').trim() || selectedTeacherQuizMonth;
+            const cards = document.querySelectorAll('.quiz-q-card');
+            const questions = [];
+            cards.forEach((card, idx) => {
+                const qText = card.querySelector('.quiz-q-text').value.trim();
+                const opts = Array.from(card.querySelectorAll('.quiz-q-opt')).map(i => i.value.trim());
+                const checked = card.querySelector(`input[name="correct_${idx}"]:checked`);
+                const ans = checked ? Number(checked.value) : 0;
+                questions.push({ q: qText || `Soalan ${idx + 1}`, opts, ans });
+            });
+            return { bulan: selectedTeacherQuizMonth, topik, questions };
+        }
+
+        function saveTeacherQuiz() {
+            const updated = collectTeacherQuizFromDOM();
+            if (updated.questions.length === 0) {
+                showToast("Sila tambah sekurang-kurangnya 1 soalan sebelum menyimpan.", "error");
+                return;
+            }
+            appData.monthlyQuizzes[selectedTeacherQuizMonth] = updated;
+            saveData();
+            showToast(`Perubahan kuiz bulan ${selectedTeacherQuizMonth} berjaya disimpan!`);
+            renderKuizGuru(document.getElementById('view-container'));
+        }
+
+        function addQuizQuestion() {
+            const updated = collectTeacherQuizFromDOM();
+            updated.questions.push({ q: "", opts: ["", "", "", ""], ans: 0 });
+            appData.monthlyQuizzes[selectedTeacherQuizMonth] = updated;
+            saveData();
+            renderKuizGuru(document.getElementById('view-container'));
+            showToast("Soalan baharu ditambah. Jangan lupa klik Simpan Perubahan Kuiz.", "info");
+        }
+
+        function deleteQuizQuestion(idx) {
+            const updated = collectTeacherQuizFromDOM();
+            if (updated.questions.length <= 1) {
+                showToast("Sekurang-kurangnya 1 soalan diperlukan dalam kuiz.", "error");
+                return;
+            }
+            updated.questions.splice(idx, 1);
+            appData.monthlyQuizzes[selectedTeacherQuizMonth] = updated;
+            saveData();
+            renderKuizGuru(document.getElementById('view-container'));
+            showToast("Soalan telah dipadam.", "info");
+        }
+
+        function renderKuizMurid(el) {
+            const s = appData.students.find(x => x.id === appData.currentUserStudentId);
+            const activeMonth = appData.activeQuizMonth || "Disember";
+            const quiz = appData.monthlyQuizzes[activeMonth] || { bulan: activeMonth, topik: "Ulang Kaji Qudwah", questions: SOALAN_KUIZ_DEFAULT };
+            const totalQ = quiz.questions.length;
+
+            const result = (appData.quizResults || []).find(r => r.studentId === s.id && r.bulan === activeMonth);
+            const sudahSelesai = result ? result.completed : false;
+            const cubaan = result ? result.attempts : 0;
+
+            el.innerHTML = `
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-emerald-900">Cabaran Qudwah — <span class="font-arabic text-3xl text-amber-600">تَحَدِّي الْقُدْوَةِ</span></h2>
+                    <p class="text-sm text-slate-500 mt-1">${totalQ} soalan • Had 2 kali cubaan • Jawab <b>${totalQ}/${totalQ} betul</b> untuk menerima <b>+10 Merit automatik</b>.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Senarai Subtopik Bulanan -->
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 h-fit">
+                        <h3 class="font-bold text-sm text-slate-800 mb-3"><i class="fa-regular fa-calendar-days text-emerald-700 mr-2"></i>Jadual Subtopik Bulanan</h3>
+                        <div class="space-y-1.5 text-xs">
+                            ${Object.values(appData.monthlyQuizzes).map(item => `
+                                <div class="flex justify-between px-3 py-1.5 rounded-lg ${item.bulan === activeMonth ? 'bg-amber-100 text-amber-900 font-bold border border-amber-300' : 'bg-slate-50 text-slate-600'}">
+                                    <span>${item.bulan}</span>
+                                    <span>${item.topik}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Ruang Menjawab Kuiz -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-5">
+                            <div>
+                                <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full">${activeMonth} 2026 (Aktif)</span>
+                                <h3 class="font-bold text-lg text-slate-800 mt-1">Subtopik: ${quiz.topik}</h3>
+                            </div>
+                            <div class="text-right text-xs">
+                                <p class="text-slate-500">Status Murid (${s.nama.split(' ')[0]}):</p>
+                                <p class="font-bold ${sudahSelesai ? 'text-emerald-700' : 'text-amber-700'}">
+                                    ${sudahSelesai ? '✅ Selesai (+10 Merit)' : `Cubaan digunakan: ${cubaan}/2`}
+                                </p>
+                            </div>
+                        </div>
+
+                        ${sudahSelesai ? `
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center">
+                                <i class="fa-solid fa-trophy text-5xl text-amber-500 mb-3"></i>
+                                <h4 class="text-xl font-bold text-emerald-900">Tahniah! Anda telah berjaya!</h4>
+                                <p class="text-sm text-emerald-700 mt-1">Anda telah menjawab ${totalQ}/${totalQ} dengan betul dan menerima <b>+10 Merit</b> secara automatik bagi bulan ${activeMonth}.</p>
+                            </div>
+                        ` : cubaan >= 2 ? `
+                            <div class="bg-red-50 border border-red-200 rounded-2xl p-8 text-center">
+                                <i class="fa-solid fa-circle-xmark text-4xl text-red-500 mb-3"></i>
+                                <h4 class="text-lg font-bold text-red-900">Had 2 kali cubaan telah digunakan</h4>
+                                <p class="text-sm text-red-700 mt-1">Sila cuba lagi pada Cabaran Qudwah bulan hadapan.</p>
+                            </div>
+                        ` : `
+                            <form id="quiz-form" onsubmit="submitQuiz(event)" class="space-y-5">
+                                ${quiz.questions.map((sq, idx) => `
+                                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                        <p class="font-semibold text-sm text-slate-800 mb-2.5">${idx + 1}. ${sq.q}</p>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                            ${sq.opts.map((opt, oIdx) => `
+                                                <label class="flex items-center space-x-2 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500 text-xs">
+                                                    <input type="radio" name="q${idx}" value="${oIdx}" required class="text-emerald-700 focus:ring-emerald-600">
+                                                    <span>${opt}</span>
+                                                </label>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                                <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow transition">
+                                    <i class="fa-solid fa-paper-plane mr-2"></i>Hantar Jawapan Kuiz
+                                </button>
+                            </form>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitQuiz(e) {
+            e.preventDefault();
+            const s = appData.students.find(x => x.id === appData.currentUserStudentId);
+            const activeMonth = appData.activeQuizMonth || "Disember";
+            const quiz = appData.monthlyQuizzes[activeMonth];
+            const totalQ = quiz.questions.length;
+
+            let score = 0;
+            quiz.questions.forEach((sq, idx) => {
+                const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
+                if (chosen && Number(chosen.value) === sq.ans) score++;
+            });
+
+            if (!appData.quizResults) appData.quizResults = [];
+            let result = appData.quizResults.find(r => r.studentId === s.id && r.bulan === activeMonth);
+            if (!result) {
+                result = { studentId: s.id, bulan: activeMonth, attempts: 0, bestScore: 0, completed: false, tarikh: new Date().toISOString().split('T')[0] };
+                appData.quizResults.push(result);
+            }
+
+            result.attempts++;
+            result.bestScore = Math.max(result.bestScore, score);
+            result.tarikh = new Date().toISOString().split('T')[0];
+
+            if (score === totalQ) {
+                result.completed = true;
+                appData.records.push({
+                    id: "R" + Date.now(), studentId: s.id,
+                    tarikh: result.tarikh, bulan: "2026-12",
+                    kategori: "Kuiz Interaktif Bulanan", perkara: `Cabaran Qudwah (${activeMonth}): ${quiz.topik} (${score}/${totalQ})`,
+                    merit: 10, status: "Disahkan", oleh: "Sistem", evidens: null, sebab: ""
+                });
+                saveData();
+                showToast(`Mabruk! Skor anda ${score}/${totalQ}. +10 Merit dimasukkan secara automatik!`, "success");
+            } else {
+                saveData();
+                showToast(`Skor anda ${score}/${totalQ}. Perlu ${totalQ}/${totalQ} untuk merit. Baki cubaan: ${2 - result.attempts}.`, "info");
+            }
+            renderKuizMurid(document.getElementById('view-container'));
+        }
+
+        function submitQuiz(e) {
+            e.preventDefault();
+            const s = appData.students.find(x => x.id === appData.currentUserStudentId);
+            let score = 0;
+            SOALAN_KUIZ.forEach((sq, idx) => {
+                const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
+                if (chosen && Number(chosen.value) === sq.ans) score++;
+            });
+
+            s.quizAttempts++;
+            if (score === 10) {
+                s.quizCompletedMonth = true;
+                appData.records.push({
+                    id: "R" + Date.now(), studentId: s.id,
+                    tarikh: new Date().toISOString().split('T')[0], bulan: "2026-12",
+                    kategori: "Kuiz Interaktif Bulanan", perkara: "Cabaran Qudwah: Ulang Kaji Qudwah (10/10)",
+                    merit: 10, status: "Disahkan", oleh: "Sistem", evidens: null, sebab: ""
+                });
+                saveData();
+                showToast("Mabruk! Skor anda 10/10. +10 Merit dimasukkan secara automatik!", "success");
+            } else {
+                saveData();
+                showToast(`Skor anda ${score}/10. Perlu 10/10 untuk merit. Baki cubaan: ${2 - s.quizAttempts}.`, "info");
+            }
+            renderKuiz(document.getElementById('view-container'));
+        }
+
+        // ============================================================
+        // 10. PAPARAN: SENARAI MURID & LAPORAN (GURU)
+        // ============================================================
+        function renderLaporan(el) {
+            el.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 no-print">
+                    <div>
+                        <h2 class="text-2xl font-bold text-emerald-900">Senarai Murid & Laporan KAA</h2>
+                        <p class="text-sm text-slate-500 mt-1">Tapis mengikut kelas dan tahap lencana, kemudian cetak laporan rasmi.</p>
+                    </div>
+                    <button onclick="window.print()" class="bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow flex items-center justify-center">
+                        <i class="fa-solid fa-print mr-2"></i>Cetak Laporan
+                    </button>
+                </div>
+
+                <!-- Header Khas Cetakan -->
+                <div class="hidden print-only mb-4 text-center border-b-2 border-emerald-800 pb-3">
+                    <h1 class="text-xl font-bold">LAPORAN PENCAPAIAN e-QUDWAH KAA</h1>
+                    <p class="text-sm">SMK Desa Cempaka • Tarikh Cetakan: ${new Date().toLocaleDateString('ms-MY')}</p>
+                </div>
+
+                <!-- Penapis -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 mb-5 flex flex-wrap gap-3 no-print">
+                    <input type="text" id="filter-search" oninput="filterLaporanTable()" placeholder="Cari nama murid..." class="flex-1 min-w-[200px] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    <select id="filter-kelas" onchange="filterLaporanTable()" class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                        <option value="">Semua Kelas</option>
+                        <option value="1 KAA">1 KAA</option>
+                        <option value="2 KAA">2 KAA</option>
+                        <option value="3 KAA">3 KAA</option>
+                    </select>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-emerald-900 text-white text-xs uppercase">
+                                <tr>
+                                    <th class="px-4 py-3">Bil</th>
+                                    <th class="px-4 py-3">Nama Murid</th>
+                                    <th class="px-4 py-3">Kelas</th>
+                                    <th class="px-4 py-3 text-center">Jumlah Merit</th>
+                                    <th class="px-4 py-3">Lencana Tertinggi</th>
+                                    <th class="px-4 py-3 text-center no-print">Sijil</th>
+                                </tr>
+                            </thead>
+                            <tbody id="laporan-tbody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            filterLaporanTable();
+        }
+
+        function filterLaporanTable() {
+            const q = (document.getElementById('filter-search')?.value || '').toLowerCase();
+            const k = document.getElementById('filter-kelas')?.value || '';
+            const tbody = document.getElementById('laporan-tbody');
+            const filtered = appData.students.filter(s => s.nama.toLowerCase().includes(q) && (!k || s.kelas === k));
+
+            tbody.innerHTML = filtered.map((s, idx) => {
+                const m = getStudentTotalMerit(s.id);
+                const b = getBadgeForMerit(m);
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3 text-slate-500">${idx + 1}</td>
+                        <td class="px-4 py-3 font-semibold text-slate-800">${s.nama}</td>
+                        <td class="px-4 py-3 text-slate-600">${s.kelas}</td>
+                        <td class="px-4 py-3 text-center font-bold text-emerald-800">${m}</td>
+                        <td class="px-4 py-3">
+                            ${b ? `<span class="text-xs px-2.5 py-1 rounded-full border font-semibold ${b.warna}">${b.nama} (${b.arab})</span>` : `<span class="text-xs text-slate-400">Belum Berpangkat</span>`}
+                        </td>
+                        <td class="px-4 py-3 text-center no-print">
+                            ${b ? `<button onclick="openCertModal('${s.id}', '${b.id}')" class="text-xs bg-amber-50 text-amber-700 hover:bg-amber-100 px-2.5 py-1 rounded-lg font-medium"><i class="fa-solid fa-award mr-1"></i>Lihat Sijil</button>` : '-'}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // 11. INISIALISASI APLIKASI
+        // ============================================================
+        window.onload = function () {
+            renderNavMenu();
+            renderView(currentPage);
+        };
+    </script>
+</body>
+</html>
