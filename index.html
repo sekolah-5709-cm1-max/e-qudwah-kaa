@@ -862,7 +862,7 @@
             }
         }
 
-        function submitGuruMerit(e) {
+       function submitGuruMerit(e) {
             e.preventDefault();
             const studentId = document.getElementById('rekod-student').value;
             const tarikh = document.getElementById('rekod-tarikh').value;
@@ -896,12 +896,29 @@
                 status: "Disahkan", oleh: "Guru KAA", evidens: null, sebab: ""
             });
             saveData();
-            showToast(`Berjaya! +${merit} Merit telah direkod & disahkan.`);
+
+            // Hantar rekod merit ke Google Sheets
+            const muridInfo = getStudentById(studentId);
+            fetch(GOOGLE_SHEET_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    jenis: "merit",
+                    tarikh: tarikh,
+                    nama: muridInfo.nama,
+                    kelas: muridInfo.kelas,
+                    kategori: kategori,
+                    perkara: perkara,
+                    merit: merit
+                })
+            });
+
+            showToast(`Berjaya! +${merit} Merit telah direkod, disahkan & dihantar ke Google Sheets.`);
             renderNavMenu();
             document.getElementById('form-rekod-merit').reset();
             updateRekodFields();
         }
-
         // ============================================================
         // 6. PAPARAN: PENGESAHAN (GURU)
         // ============================================================
