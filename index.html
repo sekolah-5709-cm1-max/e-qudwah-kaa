@@ -1834,18 +1834,28 @@
         }
 
         function startInteractiveQuiz() {
-            const activeMonth = appData.activeQuizMonth || "Disember";
-            const quiz = appData.monthlyQuizzes[activeMonth];
-            quizState = {
-                currentIndex: 0,
-                score: 0,
-                answered: false,
-                questions: quiz.questions,
-                activeMonth: activeMonth
-            };
+           if (!isMusicMuted) {
+    quizBGM.currentTime = 0;
+    quizBGM.play().catch(e => console.log("Audio disekat:", e));
+}
             renderQuizQuestionCard();
         }
+const quizBGM = new Audio('lagu-kuiz.mp3');
+quizBGM.loop = true;
+quizBGM.volume = 0.3;
+let isMusicMuted = false;
 
+function toggleQuizMusic() {
+    isMusicMuted = !isMusicMuted;
+    if (isMusicMuted) quizBGM.pause();
+    else quizBGM.play().catch(e => console.log("Audio disekat:", e));
+    const btn = document.getElementById('btn-toggle-music');
+    if (btn) {
+        btn.innerHTML = isMusicMuted
+            ? '<i class="fa-solid fa-volume-xmark mr-1"></i> Pasang Lagu'
+            : '<i class="fa-solid fa-volume-high mr-1"></i> Tutup Lagu';
+    }
+}
         function renderQuizQuestionCard() {
             const box = document.getElementById('quiz-game-container');
             const q = quizState.questions[quizState.currentIndex];
@@ -1862,7 +1872,15 @@
                 <div class="mb-5">
                     <div class="flex justify-between text-xs font-bold text-slate-500 mb-1.5">
                         <span>Soalan ${quizState.currentIndex + 1} daripada ${totalQ}</span>
-                        <span class="text-emerald-700"><i class="fa-solid fa-star text-amber-500 mr-1"></i>Skor: ${quizState.score}</span>
+                       <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-500 mb-1.5">
+    <span>Soalan ${quizState.currentIndex + 1} daripada ${totalQ}</span>
+    <div class="flex items-center space-x-2">
+        <span class="text-emerald-700"><i class="fa-solid fa-star text-amber-500 mr-1"></i>Skor: ${quizState.score}</span>
+        <button type="button" id="btn-toggle-music" onclick="toggleQuizMusic()" class="text-[11px] bg-slate-200 hover:bg-slate-300 text-slate-700 px-2.5 py-0.5 rounded-full font-semibold transition">
+            ${isMusicMuted ? '<i class="fa-solid fa-volume-xmark mr-1"></i> Pasang Lagu' : '<i class="fa-solid fa-volume-high mr-1"></i> Tutup Lagu'}
+        </button>
+    </div>
+</div>
                     </div>
                     <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
                         <div class="bg-gradient-to-r from-emerald-500 to-amber-500 h-3 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
@@ -1925,6 +1943,7 @@
         }
 
         function finishInteractiveQuiz() {
+            quizBGM.pause();
             const s = appData.students.find(x => x.id === appData.currentUserStudentId);
             const activeMonth = quizState.activeMonth;
             const quiz = appData.monthlyQuizzes[activeMonth];
