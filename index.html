@@ -1834,10 +1834,19 @@
         }
 
         function startInteractiveQuiz() {
-           if (!isMusicMuted) {
-    quizBGM.currentTime = 0;
-    quizBGM.play().catch(e => console.log("Audio disekat:", e));
-}
+            const activeMonth = appData.activeQuizMonth || "Disember";
+            const quiz = appData.monthlyQuizzes[activeMonth];
+            quizState = {
+                currentIndex: 0,
+                score: 0,
+                answered: false,
+                questions: quiz.questions,
+                activeMonth: activeMonth
+            };
+            if (!isMusicMuted) {
+                quizBGM.currentTime = 0;
+                quizBGM.play().catch(e => console.log("Audio disekat:", e));
+            }
             renderQuizQuestionCard();
         }
 const quizBGM = new Audio('lagu-kuiz.mp3');
